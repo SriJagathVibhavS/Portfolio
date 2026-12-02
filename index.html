@@ -115,7 +115,7 @@
   </footer>
 
   <div id="gate" hidden>
-    <form id="gf" name="resume-leads" netlify novalidate role="dialog" aria-modal="true" aria-labelledby="gt">
+    <form id="gf" name="resume-leads" method="POST" data-netlify="true" netlify-honeypot="hp" novalidate role="dialog" aria-modal="true" aria-labelledby="gt">
       <input type="hidden" name="form-name" value="resume-leads">
       <h2 id="gt">Before you download</h2>
       <p>Tell me who is viewing the resume so I can follow up. It takes 20 seconds.</p>
@@ -510,7 +510,7 @@
 
     const HOBBY=[
       ["gaming","Gaming","My game library and a treasure adventure to win.",'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18.5" cy="14" r=".8"/>'],
-      ["explore","Explore","Roads, hills and coasts I have travelled.",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5Z"/>'],
+      ["explore","Explore","Roads, hills and coasts I have travelled.",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 ant="10.5 10.5Z"/>'],
       ["tech","Tech","Terminal tinkering with Python, Linux and AWS.",'<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m7 10 3 2-3 2M12.5 15h4"/>']
     ];
     function hobbyHTML(){
@@ -1064,18 +1064,24 @@
         }
       },50);
     }
-    $("#gs").onclick=()=>{
+    $("#gs").onclick=async()=>{
       const d=Object.fromEntries(new FormData(gf));if(d.hp)return;
       if(!d.name.trim()||!d.company.trim()||!/^\S+@\S+\.\S+$/.test(d.email)){gm.textContent="Please add your name, company and a valid work email.";return}
       if(!gf.querySelector("[name=consent]").checked){gm.textContent="Please tick the box to confirm your details are genuine.";return}
       $("#gs").disabled=true;gm.textContent="";
       
-      const formData = new URLSearchParams(new FormData(gf)).toString();
-      fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: formData
-      }).catch(()=>{});
+      const formData = new FormData(gf);
+      formData.set("form-name", "resume-leads");
+
+      try {
+        await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(formData).toString()
+        });
+      } catch (err) {
+        console.error("Form submission error:", err);
+      }
 
       playDone(d.name.trim().split(/\s+/)[0]);
     };
