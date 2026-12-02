@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{{ config.brand_name }} · Cloud &amp; DevOps Fresher | Python, Linux, AWS</title>
+  <title>My Portfolio · Cloud &amp; DevOps Fresher | Python, Linux, AWS</title>
   <meta name="description" content="Portfolio of a Cloud and DevOps fresher in Chennai: Python, Linux, AWS, projects and resume.">
-  <meta property="og:title" content="{{ config.brand_name }} · Cloud &amp; DevOps Portfolio">
+  <meta property="og:title" content="My Portfolio · Cloud &amp; DevOps Portfolio">
   <meta property="og:description" content="Skills, projects and resume of a Cloud and DevOps fresher.">
   <meta name="theme-color" content="#040814">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,11 +20,11 @@
 <body>
   <div class="page-bg" aria-hidden="true">
     <img class="bg-dark" src="/static/c9071c1e.png" alt="">
-    <img class="bg-light" src="static/bb.jpg " alt="">
+    <img class="bg-light" src="/static/bb.jpg" alt="">
   </div>
 
   <header class="top">
-    <span class="brand" id="nm">{{ config.brand_name }}</span>
+    <span class="brand" id="nm">My Portfolio</span>
     <div class="top-r">
       <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch to light mode">
         <span class="tt-track" aria-hidden="true">
@@ -32,8 +32,8 @@
           <i class="tt-cloud c1"></i><i class="tt-cloud c2"></i>
           <span class="tt-knob"><span class="tt-rays"></span><i class="tt-cr a"></i><i class="tt-cr b"></i><i class="tt-cr c"></i>
             <!-- Logo slots: drop your files in /static as theme-light.png and theme-dark.png (SVG works too, see note in styles.css) -->
-            <img class="tt-logo l" src="static/stark.png " alt="" aria-hidden="true" onload="this.classList.add('ok');this.parentNode.classList.add('has-l')" onerror="this.remove()">
-            <img class="tt-logo d" src=" static/doom.png" alt="" aria-hidden="true" onload="this.classList.add('ok');this.parentNode.classList.add('has-d')" onerror="this.remove()">
+            <img class="tt-logo l" src="/static/stark.png" alt="" aria-hidden="true" onload="this.classList.add('ok');this.parentNode.classList.add('has-l')" onerror="this.remove()">
+            <img class="tt-logo d" src="/static/doom.png" alt="" aria-hidden="true" onload="this.classList.add('ok');this.parentNode.classList.add('has-d')" onerror="this.remove()">
           </span>
         </span>
         <span class="tt-label" id="ttLabel">Dark</span>
@@ -46,7 +46,7 @@
     <canvas id="sky"></canvas>
 
     <div class="intro">
-      <h1>Hi, I’m <span id="nm2">{{ config.name }}</span></h1>
+      <h1>Hi, I’m <span id="nm2">Vibhav</span></h1>
     </div>
 
     <!-- 3D CHESS KING PIECE IN THE CENTER -->
@@ -86,8 +86,7 @@
         <h3>Availability</h3>
         <p style="margin:0 0 6px"><i class="dot" style="display:inline-block;margin-right:8px"></i>Open to interviews</p>
         <dl>
-          <dt>Any Location</dt><dd id="clk">{{ chennai_time }}</dd>
-          
+          <dt>Any Location</dt><dd id="clk">--:-- IST</dd>
         </dl>
       </div>
       <div>
@@ -95,8 +94,8 @@
         <div class="reach">
           <button class="ib ic" id="cp" type="button" aria-label="Copy email" title="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></button>
           <button class="ib ic" id="ph" type="button" aria-label="Phone number" title="Phone" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
-          <a class="ib ic" id="li" href="{{ config.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 3-3s2 1.4 2 3V17"/></svg></a>
-          <a class="ib ic" id="gh" href="{{ config.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          <a class="ib ic" id="li" href="https://www.linkedin.com/in/sri-jagath-vibhav-s-32580823a" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 3-3s2 1.4 2 3V17"/></svg></a>
+          <a class="ib ic" id="gh" href="https://github.com/SriJagathVibhavS" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
         </div>
         <div id="cpm" style="font-size:13px;color:var(--mint);min-height:20px" aria-live="polite"></div>
       </div>
@@ -110,13 +109,14 @@
       </div>
     </div>
     <div class="fb">
-      <span id="cr">© 2026 {{ config.brand_name }}</span>
-      <span>Built with HTML, CSS and a little Python spirit.</span>
+      <span id="cr">© 2026 My Portfolio</span>
+      <span>Built with HTML, CSS and JavaScript.</span>
     </div>
   </footer>
 
   <div id="gate" hidden>
-    <form id="gf" novalidate role="dialog" aria-modal="true" aria-labelledby="gt">
+    <form id="gf" name="resume-leads" netlify novalidate role="dialog" aria-modal="true" aria-labelledby="gt">
+      <input type="hidden" name="form-name" value="resume-leads">
       <h2 id="gt">Before you download</h2>
       <p>Tell me who is viewing the resume so I can follow up. It takes 20 seconds.</p>
       <label>Full name *<input name="name" required autocomplete="name"></label>
@@ -162,7 +162,45 @@
     </article>
   </div>
 
-  <script id="portfolio-data" type="application/json">{{ portfolio_json | safe }}</script>
+  <script id="portfolio-data" type="application/json">
+  {
+    "config": {
+      "name": "Vibhav",
+      "brand_name": "My Portfolio",
+      "email": "srijagathvibhav@gmail.com",
+      "phone": "+918072058677",
+      "linkedin": "https://www.linkedin.com/in/sri-jagath-vibhav-s-32580823a",
+      "github": "https://github.com/SriJagathVibhavS",
+      "resume": "/static/QA & Technical Engineer Resume.pdf"
+    },
+    "sections": [
+      {
+        "key": "projects-skills",
+        "code": "PS",
+        "title": "Projects & Skills",
+        "desc": "IoT intrusion detection, AI support bot, Python, Linux & AWS.",
+        "action": "Open section",
+        "img": ""
+      },
+      {
+        "key": "resume",
+        "code": "RS",
+        "title": "Resume",
+        "desc": "Cloud & DevOps fresher · Internships & AAA QA experience.",
+        "action": "View resume",
+        "img": ""
+      },
+      {
+        "key": "hobby",
+        "code": "HB",
+        "title": "Hobby",
+        "desc": "Gaming library, roads & screens, and terminal tinkering.",
+        "action": "Explore hobby",
+        "img": ""
+      }
+    ]
+  }
+  </script>
   <script>
     const DATA = JSON.parse(document.getElementById("portfolio-data").textContent);
     const C = DATA.config;
@@ -236,13 +274,11 @@
     };
     const addCard='<div class="game add" tabindex="0" aria-label="Add yours"><span class="g-code">+</span><span class="g-name">Add yours</span><div class="gi"><b>Add yours</b><i>Custom entry</i></div></div>';
 
-    //My Game List//
-    
+    // My Game List
     const GAME_LIST=[
       {code:"W26",name:"WWE 2K26",slug:"ac ezio",genre:"Wrestling",desc:"Wrestling. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
       {code:"N26",name:"NBA 2K26",slug:"ac mirage",genre:"Basketball",desc:"Basketball. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
       {code:"WH",name:"Warhammer",slug:"ac odessey",genre:"Strategy and action",desc:"Strategy and action. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
-      /* ---- games 04 onward: name, genre and description filled from the picture file names ---- */
       {code:"G04",name:"Assassin's Creed Origins",slug:"ac origins",genre:"Action RPG",desc:"Open-world action RPG set in Ptolemaic Egypt, following the Medjay Bayek."},
       {code:"G05",name:"Assassin's Creed Syndicate",slug:"ac syndicate",genre:"Action-adventure",desc:"Stealth and action across Victorian London with the twin assassins Jacob and Evie Frye."},
       {code:"G06",name:"Assassin's Creed Valhalla",slug:"ac valhalla",genre:"Action RPG",desc:"Viking-era open-world RPG where Eivor raids England and builds a settlement."},
@@ -263,7 +299,7 @@
       {code:"G21",name:"Detroit: Become Human",slug:"detroit",genre:"Interactive drama",desc:"Branching sci-fi story about three androids, where your choices change the ending."},
       {code:"G22",name:"Euro Truck Simulator 2",slug:"euro truck 2",genre:"Driving simulation",desc:"Haul cargo across Europe and grow your own trucking business."},
       {code:"G23",name:"EA Sports FC 25",slug:"fc 25",genre:"Football simulation",desc:"Football with licensed clubs and leagues, Ultimate Team and career modes."},
-            {code:"G24",name:"Fears to Fathom",slug:"Fears-to-Fathom",genre:"Indie horror",desc:"Episodic first-person horror built from short, tense, real-life-inspired scenarios."},
+      {code:"G24",name:"Fears to Fathom",slug:"Fears-to-Fathom",genre:"Indie horror",desc:"Episodic first-person horror built from short, tense, real-life-inspired scenarios."},
       {code:"G25",name:"Ghost of Tsushima",slug:"ghost of tsushima",genre:"Action-adventure",desc:"Samurai Jin Sakai defends Tsushima island from the 1274 Mongol invasion."},
       {code:"G26",name:"God of War",slug:"God of war",genre:"Action-adventure",desc:"Kratos and his son Atreus journey through the Norse realms."},
       {code:"G27",name:"God of War Ragnarök",slug:"God of war 2",genre:"Action-adventure",desc:"Kratos and Atreus face Ragnarök in the sequel to the Norse saga."},
@@ -297,29 +333,26 @@
       {code:"G55",name:"The Witcher",slug:"witcher",genre:"Action RPG",desc:"Geralt of Rivia, a monster hunter, in a dark, choice-driven fantasy world."},
       {code:"G56",name:"WRC 9",slug:"wrc 9",genre:"Rally racing",desc:"Official World Rally Championship game with real cars, stages and a career mode."},
       {code:"G57",name:"Black Myth: Wukong",slug:"wukong",genre:"Action RPG",desc:"Soulslike action RPG based on the Chinese classic Journey to the West."},
-      {code:"G58",name:"WWE 2K26",slug:"wwe-2k26",genre:"Wrestling",desc:"WWE wrestling sim with a huge roster, career modes and online play."},
-
+      {code:"G58",name:"WWE 2K26",slug:"wwe-2k26",genre:"Wrestling",desc:"WWE wrestling sim with a huge roster, career modes and online play."}
     ];
     const COIN_SVG='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#ffc83d" stroke="#1b1020" stroke-width="2"/><circle cx="16" cy="16" r="8.5" fill="#ffe27a" stroke="#c98512" stroke-width="2"/><path d="M12.5 11.5c1.5-1.6 4-2 5.5-.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
     const CHEST_SVG='<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 18V12C5 5 12 2 24 2s19 3 19 10v6Z" fill="#a55f25" stroke="#1b1020" stroke-width="2.2" stroke-linejoin="round"/><rect x="5" y="18" width="38" height="19" rx="2.5" fill="#8a4b1f" stroke="#1b1020" stroke-width="2.2"/><path d="M17 2v35M31 2v35" stroke="#ffc83d" stroke-width="4"/><path d="M5 18h38" stroke="#1b1020" stroke-width="2.2"/><rect x="20.5" y="15" width="7" height="9" rx="1.8" fill="#ffe27a" stroke="#1b1020" stroke-width="2"/><circle cx="24" cy="19.5" r="1.4" fill="#1b1020"/></svg>';
 
     function gameCard(g,i,tab){
-      const slug=(g.slug||"").trim();   // stray spaces around a name would break the file path
+      const slug=(g.slug||"").trim();
       const base="/static/games/"+encodeURIComponent(slug);
       const img=slug?'<div class="g-media"><img src="'+base+'.jpg" data-base="'+base+'" data-alts="png,webp,jpeg,JPG,PNG" alt="" decoding="async" draggable="false" onload="gameImgOk(this)" onerror="gameImgFail(this)"></div>':'';
       return '<div class="game'+(g.add?' add':'')+'" data-g="'+i+'" role="button" tabindex="'+tab+'" aria-label="'+g.name+', open details">'+img+
         '<span class="g-code">'+g.code+'</span><span class="g-name">'+g.name+'</span></div>';
     }
 
-    /* One stacked row of the wall. Each row repeats the same set of cards so the loop is seamless.
-       Only the first copy in the first row is keyboard-focusable; the rest are decoration. */
     function reelRow(r){
       const all=GAME_LIST.map((_,i)=>i);
       let ids;
-      if(all.length>=12){ids=all.filter(i=>i%3===r%3)}   // 12 or more games: each row carries a third of them
-      else{const sh=[0,3,2][r%3]%all.length;ids=all.slice(sh).concat(all.slice(0,sh))}   // few games: every row shows all of them
+      if(all.length>=12){ids=all.filter(i=>i%3===r%3)}
+      else{const sh=[0,3,2][r%3]%all.length;ids=all.slice(sh).concat(all.slice(0,sh))}
       const set=tab=>ids.map(i=>gameCard(GAME_LIST[i],i,tab)).join("");
-      const t=Math.round(ids.length*[12,15,13.5][r%3]);   // keeps the scroll speed the same however many cards a row has
+      const t=Math.round(ids.length*[12,15,13.5][r%3]);
       return '<div class="reel-row" data-dir="'+(r%2?"r":"l")+'"><div class="reel-track" style="--t:'+t+'s">'+
         set(r===0?0:-1)+'<span class="reel-dup" aria-hidden="true">'+set(-1)+set(-1)+set(-1)+'</span></div></div>';
     }
@@ -336,7 +369,6 @@
         '<div class="fly" id="fly" aria-hidden="true"></div></div>';
     }
 
-    /* ---------- Lost Treasure Adventure (same story and branches as the Python version) ---------- */
     const ADV={
       start:{pre:["Welcome to the Lost Treasure Adventure!","You stand at the edge of a dark forest with two paths ahead."],
         q:"Do you go 'left' toward the river or 'right' toward the cave?",go:{left:"river",right:"cave"},
@@ -353,7 +385,6 @@
         bad:"Invalid choice. Try again."}
     };
 
-    /* onEnd receives "win", "lose" or "reset" so the page can react (title, collection reveal) */
     function initAdventure(onEnd){
       const log=$("#advLog"),form=$("#advF"),inp=$("#advIn"),opts=$("#advOpts");
       let scene="start",over=false;
@@ -394,7 +425,6 @@
       show("start");
     }
 
-    /* ---------- Random facts: flora, fauna, treasure hunts, archaeology ---------- */
     const FACTS=[
       ["Flora",`The Great Banyan in Kolkata's Acharya Jagadish Chandra Bose Botanical Garden is over 250 years old, and its aerial roots have spread the canopy across well over a hectare.`],
       ["Flora",`Neelakurinji, a shrub of the Western Ghats hills, flowers only once every 12 years and turns whole hillsides blue around Munnar.`],
@@ -422,7 +452,6 @@
       ["Archaeology",`The Brihadeeswarar Temple in Thanjavur was completed around 1010 CE under Rajaraja Chola I.`]
     ];
 
-    /* Reusable facts card with Prev / Next. Facts come in a shuffled order and Prev walks back through what was shown. */
     function factsHTML(id,label){
       return '<div class="facts" id="'+id+'" role="group" aria-label="'+label+'"><div class="facts-top"><span class="facts-tag" id="'+id+'Tag"></span>'+
         '<span class="facts-nav"><button class="ib" id="'+id+'Prev" type="button" aria-label="Previous fact">‹ Prev</button><button class="ib" id="'+id+'Next" type="button" aria-label="Next fact">Next ›</button></span></div>'+
@@ -464,7 +493,6 @@
       return ()=>clearInterval(iv);
     }
 
-    /* Hobby facts: a different theme, fun facts about hobbies and how hobbies sharpen skills */
     const HOBBY_FACTS=[
       ["Fun fact",`The word "hobby" comes from "hobby horse", a toy horse from centuries ago that people rode for fun.`],
       ["Fun fact",`Linux began in 1991 as a side project. Linus Torvalds first described it as "just a hobby".`],
@@ -480,7 +508,6 @@
       ["Skill boost",`Any hobby rewards small, repeated practice. That habit of steady improvement carries over to learning new skills at work.`]
     ];
 
-    /* Hobby page: three centred tiles. The description appears only while hovering (or focusing) a tile. */
     const HOBBY=[
       ["gaming","Gaming","My game library and a treasure adventure to win.",'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18.5" cy="14" r=".8"/>'],
       ["explore","Explore","Roads, hills and coasts I have travelled.",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5Z"/>'],
@@ -491,7 +518,6 @@
         factsHTML("hf","Hobby facts");
     }
 
-    /* ---------- Win the adventure to unlock the collection: coins fly into the stacked card wall ---------- */
     function wireGaming(){
       const chest=$("#chest"),reel=$("#reel"),fly=$("#fly"),stage=$("#gstage"),tx=$("#chestTx"),advH=$("#advT"),advTitle=$("#advTitle");
       if(!chest)return null;
@@ -499,7 +525,6 @@
       let token=0,timer=0,anims=[];
       const stopFacts=initFacts("facts",FACTS);
 
-      /* Title follows the result: won, lost, or back to the default when a new round starts */
       function setTitle(r){
         advTitle.textContent=r==="win"?"Won the Treasure Adventure":"Lost Treasure Adventure";
         advH.classList.toggle("won",r==="win");
@@ -546,7 +571,6 @@
           };
         });
       }
-      /* Only reachable through a win. Stays unlocked for the rest of this visit. */
       function openCol(){
         if(reel.classList.contains("open"))return;
         const my=++token,cards=[...reel.querySelectorAll(".game")];
@@ -558,8 +582,6 @@
         if(reduce){cards.forEach(g=>g.classList.remove("pre"));reel.classList.add("run");return}
         timer=setTimeout(()=>launch(cards,my),520);
       }
-      /* Hover highlight. The rows never stop, so the card under the pointer is re-checked every frame and gets .hot;
-         the other cards keep scrolling and just dim. */
       let px=-1,py=-1,hotEl=null,hotRow=null,hraf=0;
       function setHot(el){
         if(el===hotEl)return;
@@ -587,7 +609,6 @@
       return {dispose(){token++;clearTimeout(timer);anims.forEach(a=>a.cancel());stopFacts();cancelAnimationFrame(hraf);closeGame(true)}};
     }
 
-    /* ---------- Game images and the detail card ---------- */
     function fitImg(img){
       const r=img.naturalWidth/img.naturalHeight;
       img.style.objectFit=(r>1.3&&r<2.1)?"cover":"contain";
@@ -599,7 +620,7 @@
     }
     function gameImgFail(img){
       const l=(img.dataset.alts||"").split(",").filter(Boolean);
-      if(l.length){const x=l.shift();img.dataset.alts=l.join(",");img.src=img.dataset.base+"."+x}else{const m=img.parentElement;img.remove();if(m&&m.classList.contains("g-media"))m.remove()}   // no picture found: drop the empty layer so the code and name placeholder shows
+      if(l.length){const x=l.shift();img.dataset.alts=l.join(",");img.src=img.dataset.base+"."+x}else{const m=img.parentElement;img.remove();if(m&&m.classList.contains("g-media"))m.remove()}
     }
     const gcEl=$("#gcard"),gcBox=gcEl.querySelector(".gc");
     let gcFrom=null;
@@ -637,9 +658,6 @@
     function toonStop(){if(gameCtl){gameCtl.dispose();gameCtl=null}if(hobbyCtl){hobbyCtl();hobbyCtl=null}}
     function toonStart(){toonStop();gameCtl=wireGaming()}
 
-    /* ===== Explore: one animated Travel card that opens the places gallery =====
-       Photos are optional. Drop a picture named after the slug (for example static/places/yercaud.jpg)
-       and it covers the illustration; without a photo the illustration stays. */
     const TRAVEL=[
       {state:"Tamil Nadu",kind:"hill",groups:[
         {label:"Hills",kind:"hill",places:[
@@ -705,17 +723,15 @@
       land:'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="124" cy="26" r="10" fill="#ffe27a" opacity=".9"/><path d="M0 100V72q40-14 80-4t80-6v38Z" fill="#2f6b2a"/><path d="M0 100V84q50-12 100-2t60-4v22Z" fill="#4d8a2e"/><g stroke="#5b3a1a" stroke-width="3" stroke-linecap="round"><path d="M38 76V44"/><path d="M118 74V48"/></g><g fill="none" stroke="#1f5a2a" stroke-width="3" stroke-linecap="round"><path d="M38 44q-12-4-16 4M38 44q12-4 16 4M38 44q-2-10-10-12M38 44q2-10 10-12"/><path d="M118 48q-12-4-16 4M118 48q12-4 16 4M118 48q-2-10-10-12M118 48q2-10 10-12"/></g></svg>'
     };
 
-    /* Tries other image types before giving up, then the illustration shows through */
     function placeImgFallback(img){
       const l=(img.dataset.alts||"").split(",").filter(Boolean);
-      if(l.length){const x=l.shift();img.dataset.alts=l.join(",");img.src=img.dataset.base+"."+x}else{const m=img.parentElement;img.remove();if(m&&m.classList.contains("g-media"))m.remove()}   // no picture found: drop the empty layer so the code and name placeholder shows
+      if(l.length){const x=l.shift();img.dataset.alts=l.join(",");img.src=img.dataset.base+"."+x}else{const m=img.parentElement;img.remove();if(m&&m.classList.contains("g-media"))m.remove()}
     }
     function placeCard(p,kind){
       return '<article class="place k-'+kind+'"><div class="pl-media"><span class="pl-art">'+PLACE_ART[kind]+'</span>'+
         '<img src="/static/places/'+p[0]+'.jpg" data-base="/static/places/'+p[0]+'" data-alts="png,webp,jpeg" alt="'+p[1]+'" loading="lazy" onerror="placeImgFallback(this)"></div>'+
         '<div class="pl-body"><b>'+p[1]+'</b><span class="pl-sub">'+p[2]+'</span><p>'+p[3]+'</p></div></article>';
     }
-    /* Level 1: one card per state. Level 2: that state's places, grouped by hills, sea and districts. */
     const stateCount=s=>s.groups.reduce((m,g)=>m+g.places.length,0);
     function travelHTML(){
       return '<p class="tr-sum">'+TRAVEL_COUNT+' places across '+TRAVEL.length+' regions. Pick a state to see where I went.</p>'+
@@ -740,7 +756,6 @@
       '<span class="tc-road" aria-hidden="true"><span class="tc-bus"><svg viewBox="0 0 40 22"><rect x="1" y="2" width="38" height="14" rx="4" fill="#f5b942" stroke="#1b1020" stroke-width="1.6"/><rect x="6" y="5" width="7" height="5" fill="#bfe8ff"/><rect x="16" y="5" width="7" height="5" fill="#bfe8ff"/><rect x="26" y="5" width="8" height="5" fill="#bfe8ff"/><circle cx="10" cy="17" r="3.2" fill="#1b1020"/><circle cx="30" cy="17" r="3.2" fill="#1b1020"/></svg></span></span>'+
       '<span class="tc-txt"><b>Travel</b><em>'+TRAVEL_COUNT+' places · tap to explore →</em></span></button>';
 
-    /* ---------- Projects: each slot opens like a mission file with its own little animated diagram ---------- */
     const PJ_ART={
       iot:'<svg viewBox="0 0 80 60" aria-hidden="true"><g class="pj-s"><circle cx="40" cy="30" r="22" stroke-dasharray="2 4" opacity=".5"/><path d="M40 21V7M49 30h19M40 39v14M31 30H12"/></g><g class="pj-f"><circle cx="40" cy="7" r="3.2"/><circle cx="68" cy="30" r="3.2"/><circle cx="40" cy="53" r="3.2"/></g><circle class="pj-bad a-blink" cx="12" cy="30" r="3.8"/><path class="a-sweep pj-s" d="M40 30V8"/><path class="pj-f" d="M40 24.5l5 2v3.6c0 3.2-2.2 5.4-5 6.4-2.8-1-5-3.2-5-6.4v-3.6z"/></svg>',
       bot:'<svg viewBox="0 0 80 60" aria-hidden="true"><rect class="pj-s" x="6" y="7" width="44" height="20" rx="7"/><path class="pj-s" d="M15 27l-2 8 9-8"/><circle class="pj-f a-dot" style="--d:0s" cx="20" cy="17" r="2.4"/><circle class="pj-f a-dot" style="--d:.18s" cx="28" cy="17" r="2.4"/><circle class="pj-f a-dot" style="--d:.36s" cx="36" cy="17" r="2.4"/><rect class="pj-f2" x="30" y="34" width="44" height="18" rx="7"/><path class="pj-ink" d="M38 43h28"/></svg>',
@@ -751,7 +766,7 @@
       {k:"iot",t:"IoT intrusion detection",m:"Network security",b:"ICCISS ’25",d:"Final-year project, written up for ICCISS ’25.",tags:["IoT","Security","Research paper"]},
       {k:"bot",t:"AI hardware support chatbot",m:"AI support",b:"",d:"A chatbot that answers hardware support questions.",tags:["AI","Chatbot","Hardware support"]},
       {k:"lib",t:"Library management system",m:"Management system",b:"",d:"Manage books, members and lending in one app.",tags:["Books","Members","Lending"]},
-      {k:"me",t:"This portfolio",m:"Personal site",b:"",d:"A 3D chess king orbital showcase built to be remembered.",tags:["HTML","CSS","JavaScript","Flask"]}
+      {k:"me",t:"This portfolio",m:"Personal site",b:"",d:"A 3D chess king orbital showcase built to be remembered.",tags:["HTML","CSS","JavaScript"]}
     ];
     function projectsHTML(){
       return '<div class="sec"><h3>Projects</h3><div class="pj-stack">'+PROJECTS.map((p,i)=>{
@@ -828,7 +843,6 @@
     function closePanel(){clearInterval(tm);toonStop();pn.classList.remove("on");document.body.classList.remove("open");if(pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}}
 
     document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>openSection(b.dataset.p));
-    /* Project slots: one open at a time, tap the open one again to fold it */
     pb.addEventListener("click",e=>{
       const h=e.target.closest(".pj-head");if(!h)return;
       const pj=h.parentElement,was=pj.classList.contains("open");
@@ -853,7 +867,6 @@
     let W,H,cw,ch,kingW,kingH,rx,ry,cy,els=[],rot=0,pinnedIdx=null,drag=null,moved=0,last=0,stars=[],parts=[],bolt=null,nb=2,cardStates=[];
 
     function updatePinClasses(){els.forEach((e,i)=>e.classList.toggle("pinned",pinnedIdx===i))}
-    /* Show the orbit card that matches a section key (used by the panel tabs, shortcuts and sub-pages) */
     function pinSection(k){const i=SECTIONS.findIndex(s=>s.key===k);if(i>-1&&pinnedIdx!==i){pinnedIdx=i;updatePinClasses()}}
 
     function buildOrbitCards(){
@@ -887,15 +900,12 @@
       const d=devicePixelRatio||1,n=Math.max(SECTIONS.length,2);
       sky.width=W*d;sky.height=H*d;sx.setTransform(d,0,0,d,0,0);
       const isCompact=W<680;
-      // Card dimensions sized cleanly so orbiting cards never collide or clip at edges
       cw=Math.min(W>1500?280:230,Math.max(142,isCompact?W*.33:W*.19));
       cw=Math.min(cw,Math.max(120,H*.4));
       ch=cw*.625;
-      // 3D King dimensions bounded by both width and available vertical stage height so top/bottom never cut off
       const maxKingByH=Math.max(150,Math.min(W>1500?440:340,H*.44));
       kingW=Math.min(W>1500?300:240,Math.max(115,Math.min(isCompact?W*.34:W*.22,maxKingByH/1.55)));
       kingH=kingW*1.55;
-      // Keep king center safely below header/title and above bottom edge
       cy=Math.min(H*.56,Math.max(kingH*.48+56,H*.54));
       const minSafeRadius=kingW*.82+cw*.54;
       const maxSafeRadius=Math.max(cw*.55,W/2-cw*.56);
@@ -911,7 +921,6 @@
 
     function mkBolt(){let x=W*(.55+Math.random()*.4),y=0;const p=[[x,y]];while(y<H*.9){y+=H/14;x+=(Math.random()-.5)*60;p.push([x,y])}return p}
 
-    /* ---- Light theme effects: warm light motes, soft bubbles and a sun glint (dark theme keeps stars + lightning) ---- */
     const mkSprite=c=>{const k=document.createElement("canvas");k.width=k.height=32;const g=k.getContext("2d"),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,"rgba("+c+",.95)");r.addColorStop(.4,"rgba("+c+",.35)");r.addColorStop(1,"rgba("+c+",0)");g.fillStyle=r;g.fillRect(0,0,32,32);return k};
     const MOTES=[mkSprite("10,150,170"),mkSprite("255,140,60"),mkSprite("255,255,255")];
     let glintT=2.5,glintP=-1;
@@ -957,7 +966,6 @@
         const a=(i*step+rot)*Math.PI/180,c=Math.cos(a),k=(c+1)/2;
         const rawOrbX=W/2+rx*Math.sin(a)-cw/2;
         const rawOrbY=cy+ry*c-ch/2;
-        // Clamp card X/Y inside viewport margins so cards never clip off left/right/top/bottom edges
         const padX=12,padTop=48,padBot=16;
         const orbX=Math.max(padX,Math.min(W-cw-padX,rawOrbX));
         const orbY=Math.max(padTop,Math.min(H-ch-padBot,rawOrbY));
@@ -1011,11 +1019,10 @@
         $("#cpm").textContent=m;
       };
     }
-    async function refreshClock(){
-      try{const r=await fetch("/api/clock");const j=await r.json();if(j.time)$("#clk").textContent=j.time;return}catch(e){}
+    function updateClock(){
       $("#clk").textContent=new Intl.DateTimeFormat("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}).format(new Date())+" IST";
     }
-    refreshClock();setInterval(refreshClock,30000);
+    updateClock();setInterval(updateClock,30000);
 
     const gate=$("#gate"),gf=$("#gf"),gm=$("#gm"),gd=$("#gd");
     let gdTimer=0;
@@ -1024,7 +1031,6 @@
     $("#gx").onclick=closeGate;$("#gdc").onclick=closeGate;
     $("#gdl").href=C.resume;
 
-    /* Little celebration once the resume starts downloading */
     function burst(){
       const box=$("#gdBurst"),cols=["#3dff9d","#f5b942","#c4b0ff","#eafff5"];
       box.innerHTML="";
@@ -1063,7 +1069,14 @@
       if(!d.name.trim()||!d.company.trim()||!/^\S+@\S+\.\S+$/.test(d.email)){gm.textContent="Please add your name, company and a valid work email.";return}
       if(!gf.querySelector("[name=consent]").checked){gm.textContent="Please tick the box to confirm your details are genuine.";return}
       $("#gs").disabled=true;gm.textContent="";
-      fetch("/api/resume-download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:d.name,company:d.company,email:d.email,phone:d.phone,message:d.message,consent:true})}).catch(()=>{});
+      
+      const formData = new URLSearchParams(new FormData(gf)).toString();
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formData
+      }).catch(()=>{});
+
       playDone(d.name.trim().split(/\s+/)[0]);
     };
   </script>
