@@ -1132,10 +1132,33 @@
 
     buildOrbitCards();layoutOrbit();last=performance.now();requestAnimationFrame(frame);
     addEventListener("resize",layoutOrbit);
+
     hero.addEventListener("click",()=>{if(moved<6&&pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}});
-    hero.addEventListener("pointerdown",e=>{if(e.target.closest(".oc"))return;drag={x:e.clientX};moved=0});
-    addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;moved+=Math.abs(dx);rot=(rot+dx*.25)%360});
-    addEventListener("pointerup",()=>{drag=null;setTimeout(()=>{moved=0},0)});
+
+    /* FIX ROTATION FREEZE ON MOBILE SCROLL:
+       Only allow desktop mouse devices to drag-spin the orbit.
+       On touchscreens, let the finger scroll the page naturally without locking rot.
+    */
+    hero.addEventListener("pointerdown", e => {
+      if (e.target.closest(".oc") || e.pointerType === "touch") return;
+      drag = { x: e.clientX };
+      moved = 0;
+    });
+
+    addEventListener("pointermove", e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      drag.x = e.clientX;
+      moved += Math.abs(dx);
+      rot = (rot + dx * 0.25) % 360;
+    });
+
+    const endDrag = () => {
+      drag = null;
+      setTimeout(() => { moved = 0; }, 0);
+    };
+    addEventListener("pointerup", endDrag);
+    addEventListener("pointercancel", endDrag);
 
     addEventListener("keydown",e=>{
       if(!gcEl.hidden){if(e.key==="Escape")closeGame();return}
