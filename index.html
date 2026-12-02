@@ -18,7 +18,19 @@
   <link rel="stylesheet" href="/static/styles.css">
 
   <style>
-    /* MOBILE-SPECIFIC MODAL & OVERLAY ENHANCEMENTS */
+    /* PANEL VISIBILITY & CLICK INTERCEPTION FIX */
+    #panel:not(.on) {
+      pointer-events: none !important;
+      visibility: hidden !important;
+      display: none !important;
+    }
+    #panel.on {
+      pointer-events: auto !important;
+      visibility: visible !important;
+      display: flex !important;
+    }
+
+    /* MODAL OVERLAY POSITIONING */
     #gcard {
       position: fixed !important;
       inset: 0 !important;
@@ -36,6 +48,7 @@
     }
     #gcard[hidden] {
       display: none !important;
+      pointer-events: none !important;
     }
     #gcard .gc-back {
       position: absolute !important;
@@ -57,7 +70,7 @@
       margin: auto !important;
     }
 
-    /* GATE RESUME MODAL FIX */
+    /* GATE RESUME MODAL */
     #gate {
       position: fixed !important;
       inset: 0 !important;
@@ -78,6 +91,7 @@
     }
     #gate[hidden] {
       display: none !important;
+      pointer-events: none !important;
     }
     #gate #gf, #gate #gd {
       position: relative !important;
@@ -87,7 +101,7 @@
       -webkit-overflow-scrolling: touch !important;
     }
 
-    /* TOUCH FIX FOR HORIZONTAL REEL */
+    /* REEL & TOUCH INTERACTIONS */
     .reel, .reel-track {
       touch-action: pan-y !important;
       user-select: none !important;
@@ -361,10 +375,6 @@
 
     const chips=a=>'<div class="chips">'+a.map(x=>'<span class="chip">'+x+'</span>').join("")+"</div>";
     const adaptMedia=imgSrc=>imgSrc?'<div class="g-media"><img src="'+imgSrc+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>':'';
-    const nameCard=(code,title,desc,extraClass="",imgSrc="")=>{
-      const safeCode=(code||title.slice(0,2)).toUpperCase();
-      return `<div class="game ${extraClass}" tabindex="0">${adaptMedia(imgSrc)}<span class="g-code">${safeCode}</span><span class="g-name">${title}</span><div class="gi"><b>${title}</b><i>${desc}</i></div></div>`;
-    };
 
     const GAME_LIST=[
       {code:"W26",name:"WWE 2K26",slug:"ac ezio",genre:"Wrestling",desc:"Wrestling. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
@@ -693,7 +703,7 @@
       reel.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;px=e.clientX;py=e.clientY;if(!hraf)hraf=requestAnimationFrame(sweep)});
       reel.addEventListener("pointerleave",()=>{px=py=-1;if(!hraf)hraf=requestAnimationFrame(sweep)});
 
-      /* MOBILE TOUCH-SAFE CARD TAP: Ignore drag/scroll swipes */
+      /* MOBILE TOUCH-SAFE CARD TAP */
       let touchStartX=0,touchStartY=0,isSwiping=false;
       reel.addEventListener("touchstart",e=>{
         if(e.touches.length){
@@ -712,7 +722,7 @@
       },{passive:true});
 
       reel.addEventListener("click",e=>{
-        if(isSwiping)return; // Block card modal from opening if the user was scrolling
+        if(isSwiping)return;
         const g=e.target.closest(".game");
         if(g&&!g.classList.contains("pre"))openGame(g);
       });
@@ -741,6 +751,7 @@
     const gcEl=$("#gcard"),gcBox=gcEl.querySelector(".gc");
     let gcFrom=null;
     function openGame(el){
+      if(!pn.classList.contains("on"))return; // Ensure game modals only open when panel is actively viewed
       const g=GAME_LIST[+el.dataset.g];if(!g)return;
       gcFrom=el;
       const art=$("#gcArt"),img=$("#gcImg"),src=el.querySelector("img");
@@ -963,17 +974,21 @@
         tm=setInterval(()=>{n++;el.textContent=L.slice(0,n);el.insertAdjacentHTML("beforeend",'<span class="cur"></span>');if(n>=L.length)clearInterval(tm)},45);
       }
     }
+
     function openSection(k){
       if(!P[k])return;
       render(k);
       pn.classList.add("on");
       document.body.classList.add("open");
     }
+
     function closePanel(){
       clearInterval(tm);
       toonStop();
+      closeGame(true); // Ensure any game dialog is shut
       pn.classList.remove("on");
       document.body.classList.remove("open");
+      pb.innerHTML=""; // Clear inner elements so invisible game cards cannot intercept taps
       if(pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}
     }
 
@@ -1135,10 +1150,6 @@
 
     hero.addEventListener("click",()=>{if(moved<6&&pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}});
 
-    /* FIX ROTATION FREEZE ON MOBILE SCROLL:
-       Only allow desktop mouse devices to drag-spin the orbit.
-       On touchscreens, let the finger scroll the page naturally without locking rot.
-    */
     hero.addEventListener("pointerdown", e => {
       if (e.target.closest(".oc") || e.pointerType === "touch") return;
       drag = { x: e.clientX };
