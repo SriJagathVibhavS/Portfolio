@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ config.brand_name }} · Cloud &amp; DevOps Fresher | Python, Linux, AWS</title>
+  <meta name="description" content="Portfolio of a Cloud and DevOps fresher in Chennai: Python, Linux, AWS, projects and resume.">
+  <meta property="og:title" content="{{ config.brand_name }} · Cloud &amp; DevOps Portfolio">
+  <meta property="og:description" content="Skills, projects and resume of a Cloud and DevOps fresher.">
+  <meta name="theme-color" content="#040814">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Anton&display=swap" rel="stylesheet">
+  <script>
+    /* Apply the saved theme before first paint so there is no flash. Dark is the default. */
+    (function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#d9f3f6":"#040814")})();
+  </script>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <img class="bg-dark" src="/static/c9071c1e.png" alt="">
+    <img class="bg-light" src="static/bb.jpg " alt="">
+  </div>
+
+  <header class="top">
+    <span class="brand" id="nm">{{ config.brand_name }}</span>
+    <div class="top-r">
+      <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch to light mode">
+        <span class="tt-track" aria-hidden="true">
+          <i class="tt-star s1"></i><i class="tt-star s2"></i><i class="tt-star s3"></i><i class="tt-star s4"></i>
+          <i class="tt-cloud c1"></i><i class="tt-cloud c2"></i>
+          <span class="tt-knob"><span class="tt-rays"></span><i class="tt-cr a"></i><i class="tt-cr b"></i><i class="tt-cr c"></i>
+            <!-- Logo slots: drop your files in /static as theme-light.png and theme-dark.png (SVG works too, see note in styles.css) -->
+            <img class="tt-logo l" src="static/stark.png " alt="" aria-hidden="true" onload="this.classList.add('ok');this.parentNode.classList.add('has-l')" onerror="this.remove()">
+            <img class="tt-logo d" src=" static/doom.png" alt="" aria-hidden="true" onload="this.classList.add('ok');this.parentNode.classList.add('has-d')" onerror="this.remove()">
+          </span>
+        </span>
+        <span class="tt-label" id="ttLabel">Dark</span>
+      </button>
+      <span class="live"><i class="dot"></i>Open to Work</span>
+    </div>
+  </header>
+
+  <main class="hero" id="hero">
+    <canvas id="sky"></canvas>
+
+    <div class="intro">
+      <h1>Hi, I’m <span id="nm2">{{ config.name }}</span></h1>
+    </div>
+
+    <!-- 3D CHESS KING PIECE IN THE CENTER -->
+    <div class="prime-wrap" aria-label="3D Chess King">
+      <div class="king3d" id="king3d"></div>
+    </div>
+
+    <div id="orbit-cards" aria-label="Portfolio sections"></div>
+  </main>
+
+  <aside id="panel" role="dialog" aria-modal="false" aria-labelledby="pt">
+    <div class="ph">
+      <button class="ib" id="bk" hidden>Back</button>
+      <h2 id="pt"></h2>
+      <button class="ib" id="cl" aria-label="Close page">Close</button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Switch section">
+      <button data-p="projects-skills">Projects &amp; Skills</button>
+      <button data-p="resume">Resume</button>
+      <button data-p="hobby">Hobby</button>
+    </nav>
+    <div id="pb"></div>
+  </aside>
+
+  <footer>
+    <div class="fg">
+      <div>
+        <h3>Recruiter snapshot</h3>
+        <dl>
+          <dt>Role</dt><dd>Cloud &amp; DevOps fresher</dd>
+          
+          <dt>Core</dt><dd>Python, Linux, AWS&Devops</dd>
+          <dt>Edge</dt><dd>QA on AAA game titles</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Availability</h3>
+        <p style="margin:0 0 6px"><i class="dot" style="display:inline-block;margin-right:8px"></i>Open to interviews</p>
+        <dl>
+          <dt>Any Location</dt><dd id="clk">{{ chennai_time }}</dd>
+          
+        </dl>
+      </div>
+      <div>
+        <h3>Reach me</h3>
+        <div class="reach">
+          <button class="ib ic" id="cp" type="button" aria-label="Copy email" title="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></button>
+          <button class="ib ic" id="ph" type="button" aria-label="Phone number" title="Phone" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+          <a class="ib ic" id="li" href="{{ config.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 3-3s2 1.4 2 3V17"/></svg></a>
+          <a class="ib ic" id="gh" href="{{ config.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        </div>
+        <div id="cpm" style="font-size:13px;color:var(--mint);min-height:20px" aria-live="polite"></div>
+      </div>
+      <div>
+        <h3>Navigate</h3>
+        <a class="ib" href="#hero">Back to top</a>
+      </div>
+      <div>
+        <h3>Credit</h3>
+        <p class="credit">This site was created on my own ideas and with some assistance from the AI agents.</p>
+      </div>
+    </div>
+    <div class="fb">
+      <span id="cr">© 2026 {{ config.brand_name }}</span>
+      <span>Built with HTML, CSS and a little Python spirit.</span>
+    </div>
+  </footer>
+
+  <div id="gate" hidden>
+    <form id="gf" novalidate role="dialog" aria-modal="true" aria-labelledby="gt">
+      <h2 id="gt">Before you download</h2>
+      <p>Tell me who is viewing the resume so I can follow up. It takes 20 seconds.</p>
+      <label>Full name *<input name="name" required autocomplete="name"></label>
+      <label>Company *<input name="company" required autocomplete="organization"></label>
+      <label>Work email *<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="w">Message (optional)<textarea name="message" rows="3" maxlength="500" placeholder="Role you are hiring for, or a quick note"></textarea></label>
+      <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="ck">
+        <input type="checkbox" name="consent">
+        <span>I agree that the details filled in above are true and are not for fake or spam calls.</span>
+      </label>
+      <div id="gm" aria-live="polite"></div>
+      <div class="ga">
+        <button type="button" class="ib" id="gx">Cancel</button>
+        <button type="button" class="ib" id="gs">Download resume</button>
+      </div>
+    </form>
+    <div id="gd" class="gdone" role="status" aria-live="polite" hidden>
+      <div class="gd-burst" id="gdBurst" aria-hidden="true"></div>
+      <svg class="gd-ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-16"/></svg>
+      <h2 id="gdt">Thank you!</h2>
+      <p id="gdm">Checking your details…</p>
+      <div class="gd-bar" aria-hidden="true"><i id="gdb"></i></div>
+      <div class="gd-pct" id="gdp">0%</div>
+      <div class="ga">
+        <a class="ib" id="gdl" href="#" download hidden>Download again</a>
+        <button type="button" class="ib" id="gdc">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gcard" hidden>
+    <div class="gc-back"></div>
+    <article class="gc" role="dialog" aria-modal="true" aria-labelledby="gcT">
+      <div class="gc-art" id="gcArt"><img id="gcImg" alt="" hidden><span class="gc-code" id="gcCode"></span></div>
+      <div class="gc-body">
+        <h2 id="gcT"></h2>
+        <div class="chips" id="gcChips"></div>
+        <p id="gcD"></p>
+      </div>
+      <button class="ib gc-x" id="gcX" type="button">Close</button>
+    </article>
+  </div>
+
+  <script id="portfolio-data" type="application/json">{{ portfolio_json | safe }}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("portfolio-data").textContent);
+    const C = DATA.config;
+    const SECTIONS = DATA.sections;
+    const $=s=>document.querySelector(s),pb=$("#pb"),pn=$("#panel"),bk=$("#bk"),hero=$("#hero"),ocContainer=$("#orbit-cards");
+    $("#nm").textContent=C.brand_name;$("#nm2").textContent=C.name;$("#cr").textContent="© 2026 "+C.brand_name;$("#li").href=C.linkedin;$("#gh").href=C.github;
+
+    /* ---------- Light / Dark theme ---------- */
+    const root=document.documentElement,tt=$("#themeToggle"),ttLabel=$("#ttLabel"),metaTheme=document.querySelector('meta[name="theme-color"]');
+    let themeTimer=0;
+    function paintToggle(t){
+      const light=t==="light";
+      tt.setAttribute("aria-checked",String(!light));
+      tt.setAttribute("aria-label",light?"Light mode":"Dark mode");
+      tt.title=light?"Switch to dark mode":"Switch to light mode";
+      ttLabel.textContent=light?"Light":"Dark";
+      if(metaTheme)metaTheme.setAttribute("content",light?"#d9f3f6":"#040814");
+    }
+    function setTheme(t,animate){
+      if(animate){root.classList.add("theme-x");clearTimeout(themeTimer);themeTimer=setTimeout(()=>root.classList.remove("theme-x"),520)}
+      root.setAttribute("data-theme",t);
+      try{localStorage.setItem("theme",t)}catch(e){}
+      paintToggle(t);
+    }
+    paintToggle(root.getAttribute("data-theme")||"dark");
+    tt.addEventListener("click",()=>setTheme(root.getAttribute("data-theme")==="light"?"dark":"light",true));
+
+    /* Build 3D Sculptural King Chess Piece (Lathe Discs + Interlocking Silhouette Fins + 3D Cross) */
+    (function buildKing3D(){
+      const kingEl=$("#king3d");
+      const discs=[
+        {y:"18%",d:"20%"},
+        {y:"25%",d:"40%"},
+        {y:"36%",d:"32%"},
+        {y:"43%",d:"22%"},
+        {y:"46%",d:"34%"},
+        {y:"62%",d:"28%"},
+        {y:"79%",d:"46%"},
+        {y:"87%",d:"58%"},
+        {y:"94%",d:"68%"}
+      ];
+      const discHTML=discs.map(s=>`<div class="k-disc" style="--y:${s.y};--d:${s.d}"></div>`).join("");
+
+      const finSVG=`<svg viewBox="0 0 100 155" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d8fff0"/>
+            <stop offset="45%" stop-color="#2fe08c"/>
+            <stop offset="100%" stop-color="#064d30"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 37 L29 44 L71 44 L68 37 Q50 40 32 37 Z" fill="url(#kg)" stroke="rgba(220,255,238,.5)" stroke-width=".8"/>
+        <path d="M34 44 C32 54, 37 61, 39 65 L61 65 C63 61, 68 54, 66 44 Z" fill="url(#kg)" stroke="rgba(220,255,238,.45)" stroke-width=".8"/>
+        <rect x="31" y="65" width="38" height="6" rx="3" fill="#b8ffe0" stroke="#064d30" stroke-width=".8"/>
+        <path d="M38 71 C37 92, 31 112, 26 124 L74 124 C69 112, 63 92, 62 71 Z" fill="url(#kg)" stroke="rgba(220,255,238,.4)" stroke-width=".8"/>
+        <rect x="21" y="124" width="58" height="9" rx="4" fill="#38ff9d" stroke="#043620" stroke-width=".8"/>
+        <rect x="16" y="133" width="68" height="12" rx="5" fill="url(#kg)" stroke="rgba(220,255,238,.5)" stroke-width=".8"/>
+        <circle cx="50" cy="29" r="7.5" fill="#e6fff3" stroke="#0b7547" stroke-width="1"/>
+      </svg>`;
+
+      const finsHTML=[0,30,60,90,120,150].map(deg=>`<div class="k-fin" style="--ry:${deg}deg">${finSVG}</div>`).join("");
+      const crossHTML=`<div class="k-cross"><i style="--ry:0deg"></i><i style="--ry:90deg"></i></div>`;
+      kingEl.innerHTML=finsHTML+discHTML+crossHTML;
+    })();
+
+    const chips=a=>'<div class="chips">'+a.map(x=>'<span class="chip">'+x+'</span>').join("")+"</div>";
+    const adaptMedia=imgSrc=>imgSrc?'<div class="g-media"><img src="'+imgSrc+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>':'';
+    const nameCard=(code,title,desc,extraClass="",imgSrc="")=>{
+      const safeCode=(code||title.slice(0,2)).toUpperCase();
+      return `<div class="game ${extraClass}" tabindex="0">${adaptMedia(imgSrc)}<span class="g-code">${safeCode}</span><span class="g-name">${title}</span><div class="gi"><b>${title}</b><i>${desc}</i></div></div>`;
+    };
+    const addCard='<div class="game add" tabindex="0" aria-label="Add yours"><span class="g-code">+</span><span class="g-name">Add yours</span><div class="gi"><b>Add yours</b><i>Custom entry</i></div></div>';
+
+    //My Game List//
+    
+    const GAME_LIST=[
+      {code:"W26",name:"WWE 2K26",slug:"ac ezio",genre:"Wrestling",desc:"Wrestling. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
+      {code:"N26",name:"NBA 2K26",slug:"ac mirage",genre:"Basketball",desc:"Basketball. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
+      {code:"WH",name:"Warhammer",slug:"ac odessey",genre:"Strategy and action",desc:"Strategy and action. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
+      /* ---- games 04 onward: name, genre and description filled from the picture file names ---- */
+      {code:"G04",name:"Assassin's Creed Origins",slug:"ac origins",genre:"Action RPG",desc:"Open-world action RPG set in Ptolemaic Egypt, following the Medjay Bayek."},
+      {code:"G05",name:"Assassin's Creed Syndicate",slug:"ac syndicate",genre:"Action-adventure",desc:"Stealth and action across Victorian London with the twin assassins Jacob and Evie Frye."},
+      {code:"G06",name:"Assassin's Creed Valhalla",slug:"ac valhalla",genre:"Action RPG",desc:"Viking-era open-world RPG where Eivor raids England and builds a settlement."},
+      {code:"G07",name:"Assassin's Creed Shadows",slug:"AC-Shadows",genre:"Action RPG",desc:"Feudal Japan open-world RPG with two heroes: the shinobi Naoe and the samurai Yasuke."},
+      {code:"G08",name:"Batman: Arkham Series",slug:"batman series",genre:"Action-adventure",desc:"Gotham stealth and combat series built on freeflow fighting and detective work."},
+      {code:"G09",name:"Battlefield V",slug:"battle 5",genre:"First-person shooter",desc:"Large-scale World War II multiplayer shooter focused on squad play and destruction."},
+      {code:"G10",name:"Beyond: Two Souls",slug:"beyond",genre:"Interactive drama",desc:"Cinematic story game following Jodie Holmes and her bond with an unseen entity."},
+      {code:"G11",name:"007 First Light",slug:"bond",genre:"Action-adventure",desc:"IO Interactive's James Bond origin story, mixing stealth, shooting and driving."},
+      {code:"G12",name:"The Callisto Protocol",slug:"calisto protocol",genre:"Survival horror",desc:"Sci-fi survival horror set in a prison on Jupiter's moon Callisto."},
+      {code:"G13",name:"Call of Duty: Modern Warfare",slug:"cod mf 1",genre:"First-person shooter",desc:"Fast-paced military shooter with a story campaign and online multiplayer."},
+      {code:"G14",name:"Call of Duty: Modern Warfare II",slug:"cod mf 2",genre:"First-person shooter",desc:"Modern Warfare sequel with a global campaign, multiplayer and co-op missions."},
+      {code:"G15",name:"Call of Duty: Modern Warfare III",slug:"cod mf",genre:"First-person shooter",desc:"Task Force 141 campaign with open-combat missions, multiplayer and Zombies."},
+      {code:"G16",name:"Call of Duty: Modern Warfare 4",slug:"cod mf 4",genre:"First-person shooter",desc:"Latest Modern Warfare entry: military campaign plus online multiplayer."},
+      {code:"G17",name:"Call of Duty: Vanguard",slug:"cod vanguard",genre:"First-person shooter",desc:"World War II shooter with a campaign across several theatres, plus multiplayer and Zombies."},
+      {code:"G18",name:"Call of Duty: Black Ops Series",slug:"cod black ops series",genre:"First-person shooter",desc:"Covert-ops shooters known for conspiracy plots, multiplayer and Zombies."},
+      {code:"G19",name:"The Crew 2",slug:"crew 2",genre:"Open-world racing",desc:"Race across the USA by car, boat and plane in one huge open world."},
+      {code:"G20",name:"Days Gone",slug:"days gone",genre:"Open-world survival action",desc:"Ex-biker Deacon St. John survives a Freaker-filled Pacific Northwest."},
+      {code:"G21",name:"Detroit: Become Human",slug:"detroit",genre:"Interactive drama",desc:"Branching sci-fi story about three androids, where your choices change the ending."},
+      {code:"G22",name:"Euro Truck Simulator 2",slug:"euro truck 2",genre:"Driving simulation",desc:"Haul cargo across Europe and grow your own trucking business."},
+      {code:"G23",name:"EA Sports FC 25",slug:"fc 25",genre:"Football simulation",desc:"Football with licensed clubs and leagues, Ultimate Team and career modes."},
+            {code:"G24",name:"Fears to Fathom",slug:"Fears-to-Fathom",genre:"Indie horror",desc:"Episodic first-person horror built from short, tense, real-life-inspired scenarios."},
+      {code:"G25",name:"Ghost of Tsushima",slug:"ghost of tsushima",genre:"Action-adventure",desc:"Samurai Jin Sakai defends Tsushima island from the 1274 Mongol invasion."},
+      {code:"G26",name:"God of War",slug:"God of war",genre:"Action-adventure",desc:"Kratos and his son Atreus journey through the Norse realms."},
+      {code:"G27",name:"God of War Ragnarök",slug:"God of war 2",genre:"Action-adventure",desc:"Kratos and Atreus face Ragnarök in the sequel to the Norse saga."},
+      {code:"G28",name:"Marvel's Guardians of the Galaxy",slug:"gog",genre:"Action-adventure",desc:"Lead the Guardians in a story-driven, third-person space adventure."},
+      {code:"G29",name:"Grand Theft Auto V",slug:"gta5",genre:"Open-world action-adventure",desc:"Three criminals, one sprawling Los Santos, and heists across San Andreas."},
+      {code:"G30",name:"Hogwarts Legacy",slug:"hogwarts",genre:"Action RPG",desc:"Open-world wizarding adventure set in a 1800s Hogwarts."},
+      {code:"G31",name:"Injustice 2",slug:"injustice 2",genre:"Fighting",desc:"DC heroes and villains clash in a story-led fighter with gear customisation."},
+      {code:"G32",name:"The Last of Us",slug:"last of us",genre:"Action-adventure survival horror",desc:"Joel and Ellie cross a post-pandemic America in a tense survival story."},
+      {code:"G33",name:"The Last of Us Part II",slug:"last of us 2",genre:"Action-adventure survival horror",desc:"Ellie's revenge story, with deeper stealth and combat in a ruined world."},
+      {code:"G34",name:"Limbo",slug:"limbo",genre:"Puzzle-platformer",desc:"Monochrome, atmospheric puzzle-platformer about a boy searching for his sister."},
+      {code:"G35",name:"Marvel's Spider-Man: Miles Morales",slug:"miles",genre:"Action-adventure",desc:"Miles Morales swings through winter New York with his own venom powers."},
+      {code:"G36",name:"Monument Valley",slug:"monument valley",genre:"Puzzle",desc:"Guide Princess Ida through impossible geometry and optical-illusion architecture."},
+      {code:"G37",name:"Monument Valley 2",slug:"monument valley 2",genre:"Puzzle",desc:"A mother and child explore new, mind-bending architectural puzzles."},
+      {code:"G38",name:"Mortal Kombat 11",slug:"mortal combat 11",genre:"Fighting",desc:"Brutal fighter with a time-bending story, custom characters and gruesome finishers."},
+      {code:"G39",name:"NBA 2K26",slug:"nba 2k26",genre:"Basketball simulation",desc:"Basketball sim with MyCAREER, MyTEAM and the latest NBA rosters."},
+      {code:"G40",name:"Need for Speed Heat",slug:"nfs heat",genre:"Racing",desc:"Street racing by day and risky police-evading races by night in Palm City."},
+      {code:"G41",name:"Pragmata",slug:"pragmata",genre:"Sci-fi action-adventure",desc:"Capcom's moon-station adventure mixing hacking puzzles with combat. Released April 2026."},
+      {code:"G42",name:"Red Dead Redemption",slug:"rdr1",genre:"Western action-adventure",desc:"Ex-outlaw John Marston hunts his old gang in the dying Old West."},
+      {code:"G43",name:"Red Dead Redemption 2",slug:"rdr2",genre:"Western action-adventure",desc:"Arthur Morgan and the Van der Linde gang struggle on as the Old West fades."},
+      {code:"G44",name:"RV There Yet?",slug:"rv there",genre:"Co-op driving adventure",desc:"Co-op road trip where friends drive an RV through hazardous terrain."},
+      {code:"G45",name:"GTA: San Andreas",slug:"san andreas",genre:"Open-world action-adventure",desc:"Carl 'CJ' Johnson returns home to a state-wide crime saga."},
+      {code:"G46",name:"Sherlock Holmes",slug:"sherlock",genre:"Detective adventure",desc:"Gather clues, question suspects and solve cases as the world's greatest detective."},
+      {code:"G47",name:"Marvel's Spider-Man",slug:"spidey 1",genre:"Action-adventure",desc:"Peter Parker swings across Manhattan fighting crime and Marvel villains."},
+      {code:"G48",name:"Marvel's Spider-Man 2",slug:"spidey2",genre:"Action-adventure",desc:"Peter and Miles team up against Kraven and Venom in an expanded New York."},
+      {code:"G49",name:"The Operator",slug:"the operator",genre:"Investigation simulation",desc:"Play an FDI operator helping field agents solve a conspiracy using forensic tools."},
+      {code:"G50",name:"Uncharted",slug:"uncharted",genre:"Action-adventure",desc:"Treasure hunter Nathan Drake chases lost legends through cinematic set pieces."},
+      {code:"G51",name:"GTA: Vice City",slug:"vice city",genre:"Open-world action-adventure",desc:"Tommy Vercetti builds a criminal empire in 1980s Vice City."},
+      {code:"G52",name:"Warhammer",slug:"warhammer",genre:"Strategy and action",desc:"Games set in the grim, war-torn universe of Games Workshop's Warhammer."},
+      {code:"G53",name:"Watch Dogs",slug:"watch dogs",genre:"Open-world action-adventure",desc:"Hacker Aiden Pearce turns Chicago's connected city against its criminals."},
+      {code:"G54",name:"Watch Dogs 2",slug:"watch dogs 2",genre:"Open-world action-adventure",desc:"Marcus Holloway and DedSec take on tech giants in San Francisco."},
+      {code:"G55",name:"The Witcher",slug:"witcher",genre:"Action RPG",desc:"Geralt of Rivia, a monster hunter, in a dark, choice-driven fantasy world."},
+      {code:"G56",name:"WRC 9",slug:"wrc 9",genre:"Rally racing",desc:"Official World Rally Championship game with real cars, stages and a career mode."},
+      {code:"G57",name:"Black Myth: Wukong",slug:"wukong",genre:"Action RPG",desc:"Soulslike action RPG based on the Chinese classic Journey to the West."},
+      {code:"G58",name:"WWE 2K26",slug:"wwe-2k26",genre:"Wrestling",desc:"WWE wrestling sim with a huge roster, career modes and online play."},
+
+    ];
+    const COIN_SVG='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#ffc83d" stroke="#1b1020" stroke-width="2"/><circle cx="16" cy="16" r="8.5" fill="#ffe27a" stroke="#c98512" stroke-width="2"/><path d="M12.5 11.5c1.5-1.6 4-2 5.5-.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    const CHEST_SVG='<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M5 18V12C5 5 12 2 24 2s19 3 19 10v6Z" fill="#a55f25" stroke="#1b1020" stroke-width="2.2" stroke-linejoin="round"/><rect x="5" y="18" width="38" height="19" rx="2.5" fill="#8a4b1f" stroke="#1b1020" stroke-width="2.2"/><path d="M17 2v35M31 2v35" stroke="#ffc83d" stroke-width="4"/><path d="M5 18h38" stroke="#1b1020" stroke-width="2.2"/><rect x="20.5" y="15" width="7" height="9" rx="1.8" fill="#ffe27a" stroke="#1b1020" stroke-width="2"/><circle cx="24" cy="19.5" r="1.4" fill="#1b1020"/></svg>';
+
+    function gameCard(g,i,tab){
+      const slug=(g.slug||"").trim();   // stray spaces around a name would break the file path
+      const base="/static/games/"+encodeURIComponent(slug);
+      const img=slug?'<div class="g-media"><img src="'+base+'.jpg" data-base="'+base+'" data-alts="png,webp,jpeg,JPG,PNG" alt="" decoding="async" draggable="false" onload="gameImgOk(this)" onerror="gameImgFail(this)"></div>':'';
+      return '<div class="game'+(g.add?' add':'')+'" data-g="'+i+'" role="button" tabindex="'+tab+'" aria-label="'+g.name+', open details">'+img+
+        '<span class="g-code">'+g.code+'</span><span class="g-name">'+g.name+'</span></div>';
+    }
+
+    /* One stacked row of the wall. Each row repeats the same set of cards so the loop is seamless.
+       Only the first copy in the first row is keyboard-focusable; the rest are decoration. */
+    function reelRow(r){
+      const all=GAME_LIST.map((_,i)=>i);
+      let ids;
+      if(all.length>=12){ids=all.filter(i=>i%3===r%3)}   // 12 or more games: each row carries a third of them
+      else{const sh=[0,3,2][r%3]%all.length;ids=all.slice(sh).concat(all.slice(0,sh))}   // few games: every row shows all of them
+      const set=tab=>ids.map(i=>gameCard(GAME_LIST[i],i,tab)).join("");
+      const t=Math.round(ids.length*[12,15,13.5][r%3]);   // keeps the scroll speed the same however many cards a row has
+      return '<div class="reel-row" data-dir="'+(r%2?"r":"l")+'"><div class="reel-track" style="--t:'+t+'s">'+
+        set(r===0?0:-1)+'<span class="reel-dup" aria-hidden="true">'+set(-1)+set(-1)+set(-1)+'</span></div></div>';
+    }
+
+    function gamingHTML(){
+      return '<div class="gstage" id="gstage">'+
+        '<div class="gbar"><div class="chest locked" id="chest" aria-live="polite"><span class="chest-ic">'+CHEST_SVG+'</span><span class="chest-tx" id="chestTx">Win to see my Collection</span></div></div>'+
+        factsHTML("facts","Treasure facts")+
+        '<div class="reel" id="reel" role="region" aria-label="Game collection"><div class="reel-in">'+[0,1,2].map(reelRow).join("")+'</div></div>'+
+        '<section class="adv" aria-labelledby="advT"><div class="adv-h" id="advT"><i class="dot"></i><span id="advTitle">Lost Treasure Adventure</span></div>'+
+        '<div class="adv-log" id="advLog" role="log" aria-live="polite"></div>'+
+        '<div class="adv-opts" id="advOpts"></div>'+
+        '<form class="adv-f" id="advF" autocomplete="off"><input id="advIn" aria-label="Your answer" placeholder="Type your choice" spellcheck="false" autocapitalize="off"><button class="ib" type="submit">Send</button></form></section>'+
+        '<div class="fly" id="fly" aria-hidden="true"></div></div>';
+    }
+
+    /* ---------- Lost Treasure Adventure (same story and branches as the Python version) ---------- */
+    const ADV={
+      start:{pre:["Welcome to the Lost Treasure Adventure!","You stand at the edge of a dark forest with two paths ahead."],
+        q:"Do you go 'left' toward the river or 'right' toward the cave?",go:{left:"river",right:"cave"},
+        bad:"Invalid choice. Try typing 'left' or 'right'.\n"},
+      river:{pre:["\nYou arrive at a fast-flowing river. There is a rickety bridge and a small boat."],
+        q:"Do you 'cross' the bridge or 'row' the boat?",
+        end:{cross:["\nThe bridge snaps halfway across! You fall into the water and lose. Game Over.","lose"],
+             row:["\nYou safely row across to a hidden island and find a chest full of gold! You Win!","win"]},
+        bad:"Invalid choice. Try again."},
+      cave:{pre:["\nYou enter a dark cave and see a sleeping dragon guarding a glowing gem."],
+        q:"Do you 'sneak' past the dragon or 'run' away?",
+        end:{sneak:["\nYou quietly grab the glowing gem without waking the dragon. You Win!","win"],
+             run:["\nYou trip over a rock, wake the dragon, and get chased out of the forest. Game Over.","lose"]},
+        bad:"Invalid choice. Try again."}
+    };
+
+    /* onEnd receives "win", "lose" or "reset" so the page can react (title, collection reveal) */
+    function initAdventure(onEnd){
+      const log=$("#advLog"),form=$("#advF"),inp=$("#advIn"),opts=$("#advOpts");
+      let scene="start",over=false;
+      const out=(text,cls)=>{
+        String(text).split("\n").forEach(l=>{
+          const d=document.createElement("div");
+          if(l===""){d.className="b"}else{d.textContent=l;if(cls)d.className=cls}
+          log.appendChild(d);
+        });
+        log.scrollTop=log.scrollHeight;
+      };
+      function show(k){
+        scene=k;const s=ADV[k];
+        s.pre.forEach(l=>out(l));
+        out(s.q,"q");
+        const keys=Object.keys(s.go||s.end);
+        opts.innerHTML=keys.map(o=>'<button class="ib" type="button" data-o="'+o+'">'+o+'</button>').join("");
+        inp.disabled=false;form.hidden=false;
+      }
+      function finish(){
+        inp.disabled=true;form.hidden=true;
+        opts.innerHTML='<button class="ib" type="button" data-again="1">Play again</button>';
+      }
+      function answer(raw){
+        if(over)return;
+        const s=ADV[scene],v=raw.toLowerCase().trim();
+        out("> "+raw.trim(),"a");
+        if(s.go&&s.go[v]){show(s.go[v])}
+        else if(s.end&&s.end[v]){out(s.end[v][0],s.end[v][1]);over=true;finish();if(onEnd)onEnd(s.end[v][1])}
+        else{out(s.bad,"lose");show(scene)}
+      }
+      form.addEventListener("submit",e=>{e.preventDefault();if(!inp.value.trim())return;const v=inp.value;inp.value="";answer(v)});
+      opts.addEventListener("click",e=>{
+        const b=e.target.closest("button");if(!b)return;
+        if(b.dataset.again){log.innerHTML="";over=false;show("start");if(onEnd)onEnd("reset");return}
+        if(b.dataset.o)answer(b.dataset.o);
+      });
+      show("start");
+    }
+
+    /* ---------- Random facts: flora, fauna, treasure hunts, archaeology ---------- */
+    const FACTS=[
+      ["Flora",`The Great Banyan in Kolkata's Acharya Jagadish Chandra Bose Botanical Garden is over 250 years old, and its aerial roots have spread the canopy across well over a hectare.`],
+      ["Flora",`Neelakurinji, a shrub of the Western Ghats hills, flowers only once every 12 years and turns whole hillsides blue around Munnar.`],
+      ["Flora",`Bamboo is a grass, not a tree, and some species can grow nearly a metre in a single day.`],
+      ["Flora",`Rafflesia arnoldii makes the largest single flower on Earth, up to about a metre across, and it smells like rotting meat to attract flies.`],
+      ["Flora",`The Western Ghats are a UNESCO World Heritage Site and a global biodiversity hotspot, home to many plants that grow nowhere else.`],
+      ["Flora",`Pichavaram, near Chidambaram in Tamil Nadu, is one of the largest mangrove forests in India, a maze of waterways and roots that shields the coast.`],
+      ["Fauna",`The Nilgiri tahr, a mountain goat of the Western Ghats, is the state animal of Tamil Nadu.`],
+      ["Fauna",`Olive ridley turtles come ashore to nest along the Chennai coast, mostly between December and March.`],
+      ["Fauna",`An octopus has three hearts and blue blood.`],
+      ["Fauna",`Honeybees tell each other where flowers are with a waggle dance that signals both direction and distance.`],
+      ["Fauna",`A group of flamingos is called a flamboyance.`],
+      ["Fauna",`The Gulf of Mannar, near Rameshwaram, is a marine biosphere reserve with coral reefs, seagrass meadows and the shy dugong.`],
+      ["Treasure hunt",`Treasure has been sought in the Oak Island Money Pit in Nova Scotia since 1795, and no confirmed treasure has ever been recovered.`],
+      ["Treasure hunt",`Real pirates rarely buried treasure. Captain Kidd is one of the few known to have done it, which helped create the X-marks-the-spot legend.`],
+      ["Treasure hunt",`Geocaching, the GPS treasure hunt that now has millions of hidden caches worldwide, began in May 2000.`],
+      ["Treasure hunt",`A sculpture called Kryptos, outside CIA headquarters, has carried an encrypted message since 1990, and one of its four passages is still unsolved.`],
+      ["Treasure hunt",`In 2011 a court-ordered inventory of the vaults at Padmanabhaswamy Temple in Thiruvananthapuram revealed a vast hoard of gold and jewels.`],
+      ["Archaeology",`Excavations at Keezhadi, near Madurai, have uncovered an ancient urban settlement with pottery marked in Tamil-Brahmi script.`],
+      ["Archaeology",`Adichanallur, in the Thoothukudi district, is a large burial site where urns holding ancient remains and artefacts were found.`],
+      ["Archaeology",`Arikamedu, close to Puducherry, was a busy trading port that exchanged goods with the Roman world around 2,000 years ago.`],
+      ["Archaeology",`The Rosetta Stone, found in 1799, carries the same decree in three scripts and gave scholars the key to Egyptian hieroglyphs.`],
+      ["Archaeology",`Mohenjo-daro, built about 4,500 years ago, had planned streets and covered drains, which shows how advanced Indus cities were.`],
+      ["Archaeology",`Dhanushkodi, at the tip of Pamban island, was left as a ghost town after the cyclone of December 1964.`],
+      ["Archaeology",`The Brihadeeswarar Temple in Thanjavur was completed around 1010 CE under Rajaraja Chola I.`]
+    ];
+
+    /* Reusable facts card with Prev / Next. Facts come in a shuffled order and Prev walks back through what was shown. */
+    function factsHTML(id,label){
+      return '<div class="facts" id="'+id+'" role="group" aria-label="'+label+'"><div class="facts-top"><span class="facts-tag" id="'+id+'Tag"></span>'+
+        '<span class="facts-nav"><button class="ib" id="'+id+'Prev" type="button" aria-label="Previous fact">‹ Prev</button><button class="ib" id="'+id+'Next" type="button" aria-label="Next fact">Next ›</button></span></div>'+
+        '<p class="facts-tx" id="'+id+'Tx"></p></div>';
+    }
+    function initFacts(id,list){
+      const box=$("#"+id);
+      if(!box)return ()=>{};
+      const tag=$("#"+id+"Tag"),tx=$("#"+id+"Tx"),pv=$("#"+id+"Prev"),nx=$("#"+id+"Next");
+      const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+      let bag=[],hist=[],pos=-1,iv=0,hover=false;
+      function fresh(){
+        if(!bag.length){
+          bag=list.map((_,i)=>i);
+          for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+          const last=hist[hist.length-1];
+          if(bag[bag.length-1]===last&&bag.length>1){[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]]}
+        }
+        return bag.pop();
+      }
+      function draw(){
+        const f=list[hist[pos]];
+        tag.textContent=f[0];tx.textContent=f[1];
+        box.dataset.k=f[0].toLowerCase().replace(/\s+/g,"-");
+        pv.disabled=pos<=0;
+        box.classList.remove("swap");void box.offsetWidth;box.classList.add("swap");
+      }
+      function next(){
+        if(pos<hist.length-1)pos++;else{hist.push(fresh());pos=hist.length-1}
+        draw();
+      }
+      function prev(){if(pos>0){pos--;draw()}}
+      const start=()=>{clearInterval(iv);if(!reduce)iv=setInterval(()=>{if(!hover)next()},12000)};
+      nx.addEventListener("click",()=>{next();start()});
+      pv.addEventListener("click",()=>{prev();start()});
+      box.addEventListener("pointerenter",()=>{hover=true});
+      box.addEventListener("pointerleave",()=>{hover=false});
+      next();start();
+      return ()=>clearInterval(iv);
+    }
+
+    /* Hobby facts: a different theme, fun facts about hobbies and how hobbies sharpen skills */
+    const HOBBY_FACTS=[
+      ["Fun fact",`The word "hobby" comes from "hobby horse", a toy horse from centuries ago that people rode for fun.`],
+      ["Fun fact",`Linux began in 1991 as a side project. Linus Torvalds first described it as "just a hobby".`],
+      ["Fun fact",`Guido van Rossum started Python as a hobby programming project over the Christmas holidays of 1989.`],
+      ["Fun fact",`In a 2014 study, older adults who learned demanding new skills such as digital photography or quilting improved their memory.`],
+      ["Fun fact",`Many famous tech products began as weekend experiments, which is why companies still run hackathons.`],
+      ["Skill boost",`Studies have linked action video games to quicker reactions and sharper visual attention.`],
+      ["Skill boost",`Strategy and puzzle games give regular practice at planning ahead, a habit that also helps when debugging code.`],
+      ["Skill boost",`Tinkering in a terminal builds the habit of reading an error message calmly and fixing it, which is much of DevOps work.`],
+      ["Skill boost",`Travelling means planning routes, time and money, so it quietly trains organisation and adaptability.`],
+      ["Skill boost",`Time spent on a hobby outside work is linked to lower stress and better recovery, so you return to work with fresher focus.`],
+      ["Skill boost",`Playing with friends builds teamwork and communication, and you learn to stay calm when a plan fails.`],
+      ["Skill boost",`Any hobby rewards small, repeated practice. That habit of steady improvement carries over to learning new skills at work.`]
+    ];
+
+    /* Hobby page: three centred tiles. The description appears only while hovering (or focusing) a tile. */
+    const HOBBY=[
+      ["gaming","Gaming","My game library and a treasure adventure to win.",'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18.5" cy="14" r=".8"/>'],
+      ["explore","Explore","Roads, hills and coasts I have travelled.",'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5Z"/>'],
+      ["tech","Tech","Terminal tinkering with Python, Linux and AWS.",'<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m7 10 3 2-3 2M12.5 15h4"/>']
+    ];
+    function hobbyHTML(){
+      return '<div class="hgrid">'+HOBBY.map(x=>'<button class="hcard" data-s="'+x[0]+'" type="button"><span class="hc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[3]+'</svg></span><b>'+x[1]+'</b><span class="hc-desc">'+x[2]+'</span></button>').join("")+'</div>'+
+        factsHTML("hf","Hobby facts");
+    }
+
+    /* ---------- Win the adventure to unlock the collection: coins fly into the stacked card wall ---------- */
+    function wireGaming(){
+      const chest=$("#chest"),reel=$("#reel"),fly=$("#fly"),stage=$("#gstage"),tx=$("#chestTx"),advH=$("#advT"),advTitle=$("#advTitle");
+      if(!chest)return null;
+      const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+      let token=0,timer=0,anims=[];
+      const stopFacts=initFacts("facts",FACTS);
+
+      /* Title follows the result: won, lost, or back to the default when a new round starts */
+      function setTitle(r){
+        advTitle.textContent=r==="win"?"Won the Treasure Adventure":"Lost Treasure Adventure";
+        advH.classList.toggle("won",r==="win");
+        advH.classList.toggle("lost",r==="lose");
+      }
+      initAdventure(r=>{setTitle(r);if(r==="win")openCol()});
+
+      function ring(x,y){
+        const el=document.createElement("span");el.className="ring";fly.appendChild(el);
+        const a=el.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:.95},{transform:`translate(${x}px,${y}px) scale(2.4)`,opacity:0}],{duration:460,easing:"ease-out"});
+        a.onfinish=()=>el.remove();
+      }
+      function launch(cards,my){
+        if(my!==token)return;
+        const sr=stage.getBoundingClientRect(),rr=reel.getBoundingClientRect(),cr=chest.getBoundingClientRect();
+        const x0=cr.left-sr.left+cr.width*.2,y0=cr.top-sr.top+cr.height/2;
+        const vis=cards.filter(g=>{
+          const r=g.getBoundingClientRect(),ok=r.right>rr.left+10&&r.left<rr.right-10&&r.bottom>rr.top&&r.top<rr.bottom;
+          if(!ok)g.classList.remove("pre");
+          return ok;
+        });
+        let left=vis.length;
+        if(!left){reel.classList.add("run");return}
+        vis.forEach((g,i)=>{
+          const r=g.getBoundingClientRect(),x1=r.left-sr.left+r.width/2,y1=r.top-sr.top+r.height/2;
+          const xm=x0+(x1-x0)*.5+(Math.random()-.5)*70,ym=y0+(y1-y0)*.3;
+          const el=document.createElement("span");el.className="coin";el.innerHTML=COIN_SVG;fly.appendChild(el);
+          const at=(x,y,sc,rot,o,off)=>({transform:`translate(${x}px,${y}px) translate(-50%,-50%) scale(${sc}) rotate(${rot}deg)`,opacity:o,offset:off});
+          const a=el.animate([
+            at(x0,y0,.4,0,0,0),
+            at(x0,y0+4,.8,40,1,.08),
+            at(xm,ym,1.1,260,1,.5),
+            at(x1,y1,1.3,520,1,1)
+          ],{duration:820,delay:i*70,easing:"cubic-bezier(.4,.1,.3,1)",fill:"both"});
+          anims.push(a);
+          a.onfinish=()=>{
+            const svg=el.firstElementChild;
+            if(svg)svg.animate([{transform:"scale(1)",opacity:1},{transform:"scale(2.2) rotate(25deg)",opacity:0}],{duration:240,fill:"forwards"});
+            setTimeout(()=>el.remove(),260);
+            g.classList.remove("pre");g.classList.add("pop");
+            g.addEventListener("animationend",()=>g.classList.remove("pop"),{once:true});
+            ring(x1,y1);
+            if(--left===0&&my===token)timer=setTimeout(()=>{if(my===token)reel.classList.add("run")},300);
+          };
+        });
+      }
+      /* Only reachable through a win. Stays unlocked for the rest of this visit. */
+      function openCol(){
+        if(reel.classList.contains("open"))return;
+        const my=++token,cards=[...reel.querySelectorAll(".game")];
+        cards.forEach(g=>g.classList.add("pre"));
+        chest.classList.remove("locked");chest.classList.add("on");
+        tx.textContent="Collection unlocked · hover to highlight, click for details";
+        reel.classList.add("open");
+        pb.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+        if(reduce){cards.forEach(g=>g.classList.remove("pre"));reel.classList.add("run");return}
+        timer=setTimeout(()=>launch(cards,my),520);
+      }
+      /* Hover highlight. The rows never stop, so the card under the pointer is re-checked every frame and gets .hot;
+         the other cards keep scrolling and just dim. */
+      let px=-1,py=-1,hotEl=null,hotRow=null,hraf=0;
+      function setHot(el){
+        if(el===hotEl)return;
+        if(hotEl)hotEl.classList.remove("hot");
+        if(hotRow)hotRow.classList.remove("lift");
+        hotEl=el;hotRow=el?el.closest(".reel-row"):null;
+        if(el)el.classList.add("hot");
+        if(hotRow)hotRow.classList.add("lift");
+        reel.classList.toggle("has-hot",!!el);
+      }
+      function sweep(){
+        hraf=0;
+        if(px<0){setHot(null);return}
+        const t=document.elementFromPoint(px,py),g=t&&t.closest?t.closest(".game"):null;
+        setHot(g&&reel.contains(g)&&!g.classList.contains("pre")?g:null);
+        hraf=requestAnimationFrame(sweep);
+      }
+      reel.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;px=e.clientX;py=e.clientY;if(!hraf)hraf=requestAnimationFrame(sweep)});
+      reel.addEventListener("pointerleave",()=>{px=py=-1;if(!hraf)hraf=requestAnimationFrame(sweep)});
+      reel.addEventListener("click",e=>{const g=e.target.closest(".game");if(g&&!g.classList.contains("pre"))openGame(g)});
+      reel.addEventListener("keydown",e=>{
+        if(e.key!=="Enter"&&e.key!==" ")return;
+        const g=e.target.closest(".game");if(g){e.preventDefault();openGame(g)}
+      });
+      return {dispose(){token++;clearTimeout(timer);anims.forEach(a=>a.cancel());stopFacts();cancelAnimationFrame(hraf);closeGame(true)}};
+    }
+
+    /* ---------- Game images and the detail card ---------- */
+    function fitImg(img){
+      const r=img.naturalWidth/img.naturalHeight;
+      img.style.objectFit=(r>1.3&&r<2.1)?"cover":"contain";
+    }
+    function gameImgOk(img){
+      fitImg(img);
+      img.parentElement.style.setProperty("--bg","url('"+img.currentSrc+"')");
+      const g=img.closest(".game");if(g)g.classList.add("has-img");
+    }
+    function gameImgFail(img){
+      const l=(img.dataset.alts||"").split(",").filter(Boolean);
+      if(l.length){const x=l.shift();img.dataset.alts=l.join(",");img.src=img.dataset.base+"."+x}else{const m=img.parentElement;img.remove();if(m&&m.classList.contains("g-media"))m.remove()}   // no picture found: drop the empty layer so the code and name placeholder shows
+    }
+    const gcEl=$("#gcard"),gcBox=gcEl.querySelector(".gc");
+    let gcFrom=null;
+    function openGame(el){
+      const g=GAME_LIST[+el.dataset.g];if(!g)return;
+      gcFrom=el;
+      const art=$("#gcArt"),img=$("#gcImg"),src=el.querySelector("img");
+      $("#gcT").textContent=g.name;$("#gcD").textContent=g.desc;$("#gcCode").textContent=g.code;
+      $("#gcChips").innerHTML=chips([g.genre].concat(g.tags||[]));
+      if(src&&el.classList.contains("has-img")){
+        img.src=src.currentSrc;img.hidden=false;img.style.objectFit=src.style.objectFit;
+        art.style.setProperty("--bg","url('"+src.currentSrc+"')");art.classList.add("has-img");
+      }else{img.removeAttribute("src");img.hidden=true;art.classList.remove("has-img")}
+      gcEl.hidden=false;
+      if(!RM){
+        const a=el.getBoundingClientRect(),b=gcBox.getBoundingClientRect();
+        gcBox.animate([
+          {transform:"translate("+(a.left+a.width/2-(b.left+b.width/2))+"px,"+(a.top+a.height/2-(b.top+b.height/2))+"px) scale("+Math.max(.2,a.width/b.width)+")",opacity:.15},
+          {transform:"none",opacity:1}
+        ],{duration:380,easing:"cubic-bezier(.2,.9,.3,1.1)"});
+      }
+      $("#gcX").focus({preventScroll:true});
+    }
+    function closeGame(quick){
+      if(gcEl.hidden)return;
+      gcEl.hidden=true;
+      const f=gcFrom;gcFrom=null;
+      if(!quick&&f&&f.isConnected)f.focus({preventScroll:true});
+    }
+    $("#gcX").onclick=()=>closeGame();
+    gcEl.addEventListener("click",e=>{if(e.target.classList.contains("gc-back"))closeGame()});
+    gcEl.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();$("#gcX").focus()}});
+
+    let gameCtl=null,hobbyCtl=null;
+    function toonStop(){if(gameCtl){gameCtl.dispose();gameCtl=null}if(hobbyCtl){hobbyCtl();hobbyCtl=null}}
+    function toonStart(){toonStop();gameCtl=wireGaming()}
+
+    /* ===== Explore: one animated Travel card that opens the places gallery =====
+       Photos are optional. Drop a picture named after the slug (for example static/places/yercaud.jpg)
+       and it covers the illustration; without a photo the illustration stays. */
+    const TRAVEL=[
+      {state:"Tamil Nadu",kind:"hill",groups:[
+        {label:"Hills",kind:"hill",places:[
+          ["yercaud","Yercaud","Salem district","Hill station in the Shevaroy Hills, one of Salem's iconic getaways."],
+          ["kodaikanal","Kodaikanal","Dindigul district","Misty hill station in the Palani Hills."],
+          ["kolli-hills","Kolli Hills","Namakkal district","Forested hill range known for its hairpin bends."]
+        ]},
+        {label:"Forests",kind:"forest",places:[
+          ["sathyamangalam-forest","Sathyamangalam Forest","Erode district","Dense forest of the Sathyamangalam hills, part of the Sathyamangalam Tiger Reserve."],
+          ["dimbam-forest","Dimbam Forest","Erode district","Forest and hairpin ghat road in the Sathyamangalam hills."]
+        ]},
+        {label:"Sea & coast",kind:"sea",places:[
+          ["tiruchendur","Tiruchendur","Thoothukudi district","Shore temple town on the Gulf of Mannar coast."],
+          ["rameshwaram","Rameshwaram","Ramanathapuram district","Island town on Pamban island."],
+          ["dhanushkodi","Dhanushkodi","Ramanathapuram district","The southern tip of Pamban island, a ghost town since the 1964 cyclone."]
+        ]},
+        {label:"Districts & cities",kind:"city",places:[
+          ["salem","Salem","Salem district","The district where I explored the most iconic places."],
+          ["madurai","Madurai","Madurai district","Ancient temple city of southern Tamil Nadu."],
+          ["trichy","Trichy","Tiruchirappalli district","Tiruchirappalli, the city on the Kaveri."],
+          ["coimbatore","Coimbatore","Coimbatore district","GD Naidu Museum, Lulu Mall and more."],
+          ["chennai","Chennai","Chennai district","The local famous places around the city."]
+        ]}
+      ]},
+      {state:"Karnataka",kind:"city",groups:[
+        {label:"Hills",kind:"hill",places:[
+          ["nandi-hills","Nandi Hills","Chikkaballapur district","Hill fort and sunrise point near Bengaluru."]
+        ]},
+        {label:"Villages",kind:"village",places:[
+          ["tibetan-village","Tibetan Village","Chamarajanagar district","Dhondenling Tibetan settlement near the Tamil Nadu–Karnataka border."]
+        ]},
+        {label:"City",kind:"city",places:[
+          ["bengaluru","Bengaluru","Bengaluru Urban","The local famous places around the city."]
+        ]}
+      ]},
+      {state:"Kerala",kind:"land",groups:[
+        {label:"Hills",kind:"hill",places:[
+          ["munnar","Munnar","Idukki district","Tea-plantation hill town."],
+          ["vagamon","Vagamon","Idukki district","Rolling meadows and pine forests."]
+        ]},
+        {label:"District",kind:"land",places:[
+          ["palakkad","Palakkad","Palakkad district","Paddy fields and the gateway to Kerala."]
+        ]}
+      ]},
+      {state:"Puducherry",kind:"sea",groups:[
+        {label:"Sea & coast",kind:"sea",places:[
+          ["pondicherry","Pondicherry","Puducherry","Seaside town on the Coromandel coast."]
+        ]},
+        {label:"French Quarter & nearby",kind:"city",places:[
+          ["pondicherry-french-streets","French Streets","Puducherry","The colonial French Quarter streets."],
+          ["pondicherry-nearby","Nearby Locations","Around Puducherry","Other spots I explored around the town."]
+        ]}
+      ]}
+    ];
+    const TRAVEL_COUNT=TRAVEL.reduce((n,s)=>n+s.groups.reduce((m,g)=>m+g.places.length,0),0);
+
+    const PLACE_ART={
+      forest:'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="128" cy="22" r="9" fill="#ffe27a" opacity=".8"/><path d="M0 100V70h160v30Z" fill="#0b3d2b"/><g fill="#0f5a36"><path d="M14 80 30 38 46 80Z"/><path d="M40 84 60 30 80 84Z"/><path d="M76 80 94 42 112 80Z"/><path d="M104 86 124 36 144 86Z"/></g><g fill="#14804a"><path d="M24 84 38 52 52 84Z"/><path d="M92 88 108 56 124 88Z"/></g></svg>',
+      village:'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="128" cy="24" r="10" fill="#ffe27a" opacity=".85"/><path d="M0 100V74q40-16 80-6t80-8v40Z" fill="#2c5a3a"/><path d="M52 72V52l28-16 28 16v20Z" fill="#c9742b" stroke="#1b1020" stroke-width="1.6"/><path d="M44 54 80 32l36 22" fill="none" stroke="#f5b942" stroke-width="4" stroke-linejoin="round"/><rect x="72" y="58" width="16" height="14" fill="#3a1f0c"/><path d="M12 30 148 20" fill="none" stroke="#eafff5" stroke-width="1.2"/><g stroke="#1b1020" stroke-width=".8"><path d="M26 28.5l-3 10 7-1z" fill="#4aa3ff"/><path d="M44 27l-3 10 7-1z" fill="#eafff5"/><path d="M62 25.5l-3 10 7-1z" fill="#ff5d73"/><path d="M96 23l-3 10 7-1z" fill="#3dff9d"/><path d="M114 21.5l-3 10 7-1z" fill="#f5b942"/></g></svg>',
+      hill:'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="124" cy="26" r="11" fill="#ffe27a" opacity=".9"/><path d="M0 100V62l30-30 22 24 28-36 34 42 20-16 26 20v34Z" fill="#0b3d2b"/><path d="M0 100V78l26-18 24 16 30-22 36 28 44-18v34Z" fill="#14694a"/></svg>',
+      sea:'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="80" cy="46" r="14" fill="#ffe27a" opacity=".9"/><rect y="52" width="160" height="48" fill="#0a5f86"/><path d="M0 66q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#7dd3fc" stroke-width="2"/><path d="M0 82q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#7dd3fc" stroke-width="2" opacity=".6"/></svg>',
+      city:'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="30" cy="24" r="9" fill="#ffe27a" opacity=".85"/><g fill="#1c1636"><rect x="10" y="48" width="22" height="52"/><rect x="36" y="30" width="26" height="70"/><rect x="66" y="56" width="20" height="44"/><rect x="90" y="38" width="24" height="62"/><rect x="118" y="52" width="30" height="48"/></g><g fill="#ffe27a" opacity=".8"><rect x="42" y="38" width="4" height="4"/><rect x="52" y="38" width="4" height="4"/><rect x="42" y="50" width="4" height="4"/><rect x="96" y="46" width="4" height="4"/><rect x="106" y="58" width="4" height="4"/><rect x="16" y="58" width="4" height="4"/></g></svg>',
+      land:'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="124" cy="26" r="10" fill="#ffe27a" opacity=".9"/><path d="M0 100V72q40-14 80-4t80-6v38Z" fill="#2f6b2a"/><path d="M0 100V84q50-12 100-2t60-4v22Z" fill="#4d8a2e"/><g stroke="#5b3a1a" stroke-width="3" stroke-linecap="round"><path d="M38 76V44"/><path d="M118 74V48"/></g><g fill="none" stroke="#1f5a2a" stroke-width="3" stroke-linecap="round"><path d="M38 44q-12-4-16 4M38 44q12-4 16 4M38 44q-2-10-10-12M38 44q2-10 10-12"/><path d="M118 48q-12-4-16 4M118 48q12-4 16 4M118 48q-2-10-10-12M118 48q2-10 10-12"/></g></svg>'
+    };
+
+    /* Tries other image types before giving up, then the illustration shows through */
+    function placeImgFallback(img){
+      const l=(img.dataset.alts||"").split(",").filter(Boolean);
+      if(l.length){const x=l.shift();img.dataset.alts=l.join(",");img.src=img.dataset.base+"."+x}else{const m=img.parentElement;img.remove();if(m&&m.classList.contains("g-media"))m.remove()}   // no picture found: drop the empty layer so the code and name placeholder shows
+    }
+    function placeCard(p,kind){
+      return '<article class="place k-'+kind+'"><div class="pl-media"><span class="pl-art">'+PLACE_ART[kind]+'</span>'+
+        '<img src="/static/places/'+p[0]+'.jpg" data-base="/static/places/'+p[0]+'" data-alts="png,webp,jpeg" alt="'+p[1]+'" loading="lazy" onerror="placeImgFallback(this)"></div>'+
+        '<div class="pl-body"><b>'+p[1]+'</b><span class="pl-sub">'+p[2]+'</span><p>'+p[3]+'</p></div></article>';
+    }
+    /* Level 1: one card per state. Level 2: that state's places, grouped by hills, sea and districts. */
+    const stateCount=s=>s.groups.reduce((m,g)=>m+g.places.length,0);
+    function travelHTML(){
+      return '<p class="tr-sum">'+TRAVEL_COUNT+' places across '+TRAVEL.length+' regions. Pick a state to see where I went.</p>'+
+        '<div class="sc-grid">'+TRAVEL.map((s,i)=>{
+          const n=stateCount(s);
+          return '<button class="scard k-'+s.kind+'" data-s="travel-'+i+'" type="button" aria-label="'+s.state+', '+n+' places">'+
+            '<span class="sc-art">'+PLACE_ART[s.kind]+'</span>'+
+            '<span class="sc-body"><b>'+s.state+'</b><em>'+n+(n===1?' place':' places')+'</em>'+
+            '<span class="sc-tags">'+s.groups.map(g=>'<i>'+g.label+'</i>').join("")+'</span></span></button>';
+        }).join("")+'</div>';
+    }
+    function stateHTML(i){
+      const s=TRAVEL[i],n=stateCount(s);
+      return '<p class="tr-sum">'+n+(n===1?' place':' places')+' in '+s.state+'.</p>'+
+        '<section class="tr-state">'+s.groups.map(g=>'<div class="tr-group"><h4>'+g.label+'</h4><div class="tr-grid">'+g.places.map(p=>placeCard(p,g.kind)).join("")+'</div></div>').join("")+'</section>';
+    }
+    const TRAVEL_CARD='<button class="tcard" data-s="travel" type="button" aria-label="Travel. Open the places I have visited">'+
+      '<span class="tc-sky" aria-hidden="true"><i class="tc-cloud c1"></i><i class="tc-cloud c2"></i><i class="tc-cloud c3"></i>'+
+      '<span class="tc-plane"><svg viewBox="0 0 32 32"><path d="M2 17 30 6 22 28 16 19Z" fill="#eafff5" stroke="#1b1020" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 19 30 6" stroke="#9fc9b5" stroke-width="1.4"/></svg></span></span>'+
+      '<svg class="tc-hills" viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52l50-34 40 30 50-40 60 48 40-26 80 40v20Z" fill="#0b3d2b"/><path d="M0 90V68l60-26 50 30 60-34 60 36 90-22v38Z" fill="#14694a"/></svg>'+
+      '<span class="tc-pin" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 1C6 1 2 5.5 2 11c0 7.5 10 20 10 20s10-12.5 10-20C22 5.5 18 1 12 1z" fill="#ff5d73" stroke="#1b1020" stroke-width="1.8"/><circle cx="12" cy="11" r="4" fill="#fff"/></svg></span>'+
+      '<span class="tc-road" aria-hidden="true"><span class="tc-bus"><svg viewBox="0 0 40 22"><rect x="1" y="2" width="38" height="14" rx="4" fill="#f5b942" stroke="#1b1020" stroke-width="1.6"/><rect x="6" y="5" width="7" height="5" fill="#bfe8ff"/><rect x="16" y="5" width="7" height="5" fill="#bfe8ff"/><rect x="26" y="5" width="8" height="5" fill="#bfe8ff"/><circle cx="10" cy="17" r="3.2" fill="#1b1020"/><circle cx="30" cy="17" r="3.2" fill="#1b1020"/></svg></span></span>'+
+      '<span class="tc-txt"><b>Travel</b><em>'+TRAVEL_COUNT+' places · tap to explore →</em></span></button>';
+
+    /* ---------- Projects: each slot opens like a mission file with its own little animated diagram ---------- */
+    const PJ_ART={
+      iot:'<svg viewBox="0 0 80 60" aria-hidden="true"><g class="pj-s"><circle cx="40" cy="30" r="22" stroke-dasharray="2 4" opacity=".5"/><path d="M40 21V7M49 30h19M40 39v14M31 30H12"/></g><g class="pj-f"><circle cx="40" cy="7" r="3.2"/><circle cx="68" cy="30" r="3.2"/><circle cx="40" cy="53" r="3.2"/></g><circle class="pj-bad a-blink" cx="12" cy="30" r="3.8"/><path class="a-sweep pj-s" d="M40 30V8"/><path class="pj-f" d="M40 24.5l5 2v3.6c0 3.2-2.2 5.4-5 6.4-2.8-1-5-3.2-5-6.4v-3.6z"/></svg>',
+      bot:'<svg viewBox="0 0 80 60" aria-hidden="true"><rect class="pj-s" x="6" y="7" width="44" height="20" rx="7"/><path class="pj-s" d="M15 27l-2 8 9-8"/><circle class="pj-f a-dot" style="--d:0s" cx="20" cy="17" r="2.4"/><circle class="pj-f a-dot" style="--d:.18s" cx="28" cy="17" r="2.4"/><circle class="pj-f a-dot" style="--d:.36s" cx="36" cy="17" r="2.4"/><rect class="pj-f2" x="30" y="34" width="44" height="18" rx="7"/><path class="pj-ink" d="M38 43h28"/></svg>',
+      lib:'<svg viewBox="0 0 80 60" aria-hidden="true"><g class="pj-s"><rect x="8" y="16" width="8" height="34" rx="1.5"/><rect x="18" y="22" width="8" height="28" rx="1.5"/><rect class="a-book" x="28" y="12" width="8" height="38" rx="1.5"/><rect x="38" y="19" width="8" height="31" rx="1.5"/><rect x="48" y="24" width="8" height="26" rx="1.5"/><path d="M4 51h56"/></g><path class="pj-s a-lend" d="M62 30h12m-4-4 4 4-4 4"/></svg>',
+      me:'<svg viewBox="0 0 80 60" aria-hidden="true"><g class="a-king pj-s"><path d="M40 4v9M36 8h8"/><circle cx="40" cy="18" r="4"/><rect x="33" y="24" width="14" height="3.2" rx="1.6"/><path d="M34.5 27c1 7-1.5 12-5 17h21c-3.5-5-6-10-5-17"/><rect x="26" y="44" width="28" height="5" rx="2.5"/><rect x="23" y="49" width="34" height="4" rx="2"/></g></svg>'
+    };
+    const PROJECTS=[
+      {k:"iot",t:"IoT intrusion detection",m:"Network security",b:"ICCISS ’25",d:"Final-year project, written up for ICCISS ’25.",tags:["IoT","Security","Research paper"]},
+      {k:"bot",t:"AI hardware support chatbot",m:"AI support",b:"",d:"A chatbot that answers hardware support questions.",tags:["AI","Chatbot","Hardware support"]},
+      {k:"lib",t:"Library management system",m:"Management system",b:"",d:"Manage books, members and lending in one app.",tags:["Books","Members","Lending"]},
+      {k:"me",t:"This portfolio",m:"Personal site",b:"",d:"A 3D chess king orbital showcase built to be remembered.",tags:["HTML","CSS","JavaScript","Flask"]}
+    ];
+    function projectsHTML(){
+      return '<div class="sec"><h3>Projects</h3><div class="pj-stack">'+PROJECTS.map((p,i)=>{
+        const open=i===0;
+        return '<div class="pj pj-'+p.k+(open?' open':'')+'">'+
+          '<button class="pj-head" type="button" aria-expanded="'+open+'">'+
+            '<span class="pj-glyph">'+PJ_ART[p.k]+'</span>'+
+            '<span class="pj-txt"><b class="pj-t">'+p.t+'</b><span class="pj-k">'+p.m+'</span></span>'+
+            (p.b?'<span class="pj-badge">'+p.b+'</span>':'')+
+            '<svg class="pj-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'+
+          '</button>'+
+          '<div class="pj-body"><div class="pj-in"><div class="pj-pad"><div class="pj-art">'+PJ_ART[p.k]+'</div><p class="pj-d">'+p.d+'</p>'+chips(p.tags)+'</div></div></div></div>';
+      }).join("")+'</div></div>';
+    }
+
+    const P={
+      "projects-skills":{
+        t:"Projects & Skills",
+        h:()=>
+          projectsHTML()+
+          '<div class="sec"><h3>Known tools</h3>'+chips(["Python","Linux (Amazon Linux)","Git","Jenkins","Maven","Ansible","Docker","Kubernetes","Prometheus &amp; Grafana","Terraform","JIRA","TestRail"])+'</div>'+
+          '<div class="sec"><h3>Hands-on experience</h3>'+chips(["AWS &amp; DevOps","Networking","Manual testing","React &amp; TypeScript","Full-stack basics"])+'</div>'+
+          '<div class="sec"><h3>Learning in-progress</h3>'+chips(["Cloud automation with Python"])+'</div>'
+      },
+      resume:{
+        t:"Resume",
+        h:()=>'<div class="sec"><h3>Summary</h3><p style="margin:0;color:var(--mut)">Cloud and DevOps fresher with hands-on Linux and AWS practice, a Python scripting habit and real QA experience on AAA game titles.</p></div><div class="tl"><div class="card" tabindex="0"><h4>AWS &amp; DevOps intern</h4><p>Besant Technologies · AWS &amp; DevOps done.</p></div><div class="card" tabindex="0"><h4>QA trainee</h4><p>Sun Technologies Pvt Ltd, Bengaluru. Tested AAA titles including WWE 2K26, NBA 2K26 and Warhammer.</p></div><div class="card" tabindex="0"><h4>Full-stack development intern</h4><p>ES Ethic Softech.</p></div></div><button class="ib" data-dl="1">Download resume</button>'
+      },
+      hobby:{
+        t:"Hobby",
+        h:()=>hobbyHTML()
+      },
+      gaming:{
+        t:"Gaming",
+        up:"hobby",
+        h:()=>gamingHTML()
+      },
+      explore:{
+        t:"Explore",
+        up:"hobby",
+        h:()=>TRAVEL_CARD
+      },
+      travel:{
+        t:"Travel",
+        up:"explore",
+        h:()=>travelHTML()
+      },
+      tech:{
+        t:"Tech",
+        up:"hobby",
+        h:()=>'<div class="orbit">'+["Python","Linux","AWS","Cloud","JIRA","Shell"].map((x,i)=>'<i style="--a:'+i*60+'deg"><span>'+x+'</span></i>').join("")+'</div><pre id="ty"></pre>'
+      }
+    };
+    TRAVEL.forEach((s,i)=>{P["travel-"+i]={t:s.state,up:"travel",h:()=>stateHTML(i)}});
+
+    let tm;
+    function render(k){
+      clearInterval(tm);toonStop();
+      const p=P[k];if(!p)return;
+      $("#pt").textContent=p.t;pb.innerHTML=p.h();pb.scrollTop=0;
+      if(k==="gaming")toonStart();
+      if(k==="hobby")hobbyCtl=initFacts("hf",HOBBY_FACTS);
+      bk.hidden=!p.up;bk.dataset.to=p.up||"";
+      const activeTab=(k.startsWith("travel")?"hobby":(p.up||k));
+      pinSection(activeTab);
+      document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("a",b.dataset.p===activeTab));
+      if(k==="tech"){
+        const L='$ python about.py\nrole     = "Cloud & DevOps fresher"\nstack    = ["Python", "Linux", "AWS"]\nlearning = "Cloud automation with Python"\nstatus   = "open to work"\n',el=$("#ty");
+        let n=0;
+        tm=setInterval(()=>{n++;el.textContent=L.slice(0,n);el.insertAdjacentHTML("beforeend",'<span class="cur"></span>');if(n>=L.length)clearInterval(tm)},45);
+      }
+    }
+    function openSection(k){if(!P[k])return;render(k);pn.classList.add("on");document.body.classList.add("open")}
+    function closePanel(){clearInterval(tm);toonStop();pn.classList.remove("on");document.body.classList.remove("open");if(pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}}
+
+    document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>openSection(b.dataset.p));
+    /* Project slots: one open at a time, tap the open one again to fold it */
+    pb.addEventListener("click",e=>{
+      const h=e.target.closest(".pj-head");if(!h)return;
+      const pj=h.parentElement,was=pj.classList.contains("open");
+      pj.parentElement.querySelectorAll(".pj").forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});
+      if(!was){pj.classList.add("open");h.setAttribute("aria-expanded","true")}
+    });
+    pb.onclick=e=>{if(e.target.closest("[data-dl]"))return openGate();const b=e.target.closest("[data-s]");if(b)render(b.dataset.s)};
+    bk.onclick=()=>render(bk.dataset.to);
+    $("#cl").onclick=closePanel;
+
+    pb.addEventListener("pointermove",e=>{
+      const g=e.target.closest(".game");if(!g)return;
+      const r=g.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+      g.style.setProperty("--mx",(nx*100).toFixed(1)+"%");g.style.setProperty("--my",(ny*100).toFixed(1)+"%");
+      g.style.setProperty("--ry",((nx-.5)*18).toFixed(2)+"deg");g.style.setProperty("--rx",((.5-ny)*18).toFixed(2)+"deg");
+    });
+    pb.addEventListener("pointerout",e=>{
+      const g=e.target.closest(".game");if(g&&!g.contains(e.relatedTarget)){g.style.setProperty("--rx","0deg");g.style.setProperty("--ry","0deg")}
+    });
+
+    const sky=$("#sky"),sx=sky.getContext("2d"),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let W,H,cw,ch,kingW,kingH,rx,ry,cy,els=[],rot=0,pinnedIdx=null,drag=null,moved=0,last=0,stars=[],parts=[],bolt=null,nb=2,cardStates=[];
+
+    function updatePinClasses(){els.forEach((e,i)=>e.classList.toggle("pinned",pinnedIdx===i))}
+    /* Show the orbit card that matches a section key (used by the panel tabs, shortcuts and sub-pages) */
+    function pinSection(k){const i=SECTIONS.findIndex(s=>s.key===k);if(i>-1&&pinnedIdx!==i){pinnedIdx=i;updatePinClasses()}}
+
+    function buildOrbitCards(){
+      ocContainer.innerHTML="";
+      cardStates=SECTIONS.map(()=>({rx:0,ry:0,trx:0,try:0,hover:false,pinMix:0}));
+      els=SECTIONS.map((s,i)=>{
+        const e=document.createElement("div");
+        e.className="oc";e.setAttribute("role","button");e.setAttribute("tabindex","0");e.setAttribute("aria-label",s.title);
+        const mediaHTML=s.img?'<div class="oc-media"><img src="'+s.img+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>':'';
+        e.innerHTML=mediaHTML+
+          '<div class="oc-face"><div class="oc-mark">'+s.code+'</div><div class="oc-sub">'+s.title+'</div></div>'+
+          '<div class="oc-detail"><div class="oc-top"><span class="oc-top-l"><i></i>'+String(i+1).padStart(2,"0")+' · SECTION</span><span class="pin-tag">PINNED</span></div>'+
+          '<div class="oc-bot"><div class="oc-title">'+s.title+'</div><div class="oc-desc">'+s.desc+'</div><div class="oc-act">'+s.action+' →</div></div></div>'+
+          '<div class="oc-glare"></div>';
+        e.addEventListener("pointermove",ev=>{
+          const r=e.getBoundingClientRect(),nx=(ev.clientX-r.left)/r.width,ny=(ev.clientY-r.top)/r.height;
+          e.style.setProperty("--mx",(nx*100).toFixed(1)+"%");e.style.setProperty("--my",(ny*100).toFixed(1)+"%");
+          cardStates[i].try=(nx-.5)*22;cardStates[i].trx=(.5-ny)*18;
+        });
+        e.addEventListener("pointerenter",()=>{cardStates[i].hover=true});
+        e.addEventListener("pointerleave",()=>{cardStates[i].hover=false;cardStates[i].trx=0;cardStates[i].try=0});
+        e.addEventListener("click",ev=>{ev.stopPropagation();if(moved>=6)return;if(pinnedIdx===i)openSection(s.key);else{pinnedIdx=i;updatePinClasses()}});
+        e.addEventListener("dblclick",ev=>{ev.stopPropagation();openSection(s.key)});
+        e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();if(pinnedIdx===i)openSection(s.key);else{pinnedIdx=i;updatePinClasses()}}});
+        ocContainer.appendChild(e);return e;
+      });
+    }
+
+    function layoutOrbit(){
+      W=document.documentElement.clientWidth;H=Math.max(hero.clientHeight,300);
+      const d=devicePixelRatio||1,n=Math.max(SECTIONS.length,2);
+      sky.width=W*d;sky.height=H*d;sx.setTransform(d,0,0,d,0,0);
+      const isCompact=W<680;
+      // Card dimensions sized cleanly so orbiting cards never collide or clip at edges
+      cw=Math.min(W>1500?280:230,Math.max(142,isCompact?W*.33:W*.19));
+      cw=Math.min(cw,Math.max(120,H*.4));
+      ch=cw*.625;
+      // 3D King dimensions bounded by both width and available vertical stage height so top/bottom never cut off
+      const maxKingByH=Math.max(150,Math.min(W>1500?440:340,H*.44));
+      kingW=Math.min(W>1500?300:240,Math.max(115,Math.min(isCompact?W*.34:W*.22,maxKingByH/1.55)));
+      kingH=kingW*1.55;
+      // Keep king center safely below header/title and above bottom edge
+      cy=Math.min(H*.56,Math.max(kingH*.48+56,H*.54));
+      const minSafeRadius=kingW*.82+cw*.54;
+      const maxSafeRadius=Math.max(cw*.55,W/2-cw*.56);
+      rx=Math.max(Math.min(minSafeRadius,maxSafeRadius),Math.min(maxSafeRadius,cw*.88/Math.sin(Math.PI/n)));
+      ry=isCompact?rx*.28:rx*.2;
+      hero.style.setProperty("--cy",cy+"px");
+      hero.style.setProperty("--kw",kingW+"px");
+      hero.style.setProperty("--kh",kingH+"px");
+      els.forEach(e=>{e.style.width=cw+"px";e.style.height=ch+"px";e.style.setProperty("--w",cw+"px")});
+      stars=Array.from({length:Math.round(W*H/9500)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,t:Math.random()*6}));
+      parts=Array.from({length:24},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.8+1.4,v:Math.random()*.15+.05,t:Math.random()*6}));
+    }
+
+    function mkBolt(){let x=W*(.55+Math.random()*.4),y=0;const p=[[x,y]];while(y<H*.9){y+=H/14;x+=(Math.random()-.5)*60;p.push([x,y])}return p}
+
+    /* ---- Light theme effects: warm light motes, soft bubbles and a sun glint (dark theme keeps stars + lightning) ---- */
+    const mkSprite=c=>{const k=document.createElement("canvas");k.width=k.height=32;const g=k.getContext("2d"),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,"rgba("+c+",.95)");r.addColorStop(.4,"rgba("+c+",.35)");r.addColorStop(1,"rgba("+c+",0)");g.fillStyle=r;g.fillRect(0,0,32,32);return k};
+    const MOTES=[mkSprite("10,150,170"),mkSprite("255,140,60"),mkSprite("255,255,255")];
+    let glintT=2.5,glintP=-1;
+    function lightFx(t,dt){
+      stars.forEach((s,i)=>{
+        const sz=s.r*7+7;sx.globalAlpha=.3+.3*Math.sin(t/1100+s.t);
+        sx.drawImage(MOTES[i%3],s.x-sz/2,s.y-sz/2,sz,sz);
+        if(!RM){s.y-=.035;s.x+=Math.sin(t/3000+s.t)*.05;if(s.y<-10){s.y=H+10;s.x=Math.random()*W}}
+      });
+      parts.forEach((p,i)=>{
+        const x=p.x+Math.sin(t/2200+p.t)*12;
+        sx.globalAlpha=.32+.18*Math.sin(t/800+p.t);
+        sx.lineWidth=1.2;sx.strokeStyle=i%2?"rgba(10,140,160,.9)":"rgba(240,120,50,.9)";
+        sx.beginPath();sx.arc(x,p.y,p.r*1.7,0,6.3);sx.stroke();
+        sx.fillStyle="rgba(255,255,255,.8)";sx.beginPath();sx.arc(x-p.r*.5,p.y-p.r*.5,p.r*.35,0,6.3);sx.fill();
+        if(!RM){p.y-=p.v*1.1;if(p.y<-12){p.y=H+12;p.x=Math.random()*W}}
+      });
+      sx.globalAlpha=1;
+      if(!RM){
+        glintT-=dt;
+        if(glintT<0&&glintP<0){glintP=0}
+        if(glintP>=0){
+          glintP+=dt/2.6;
+          const x=-W*.25+glintP*W*1.5,a=Math.sin(Math.min(1,glintP)*Math.PI)*.34;
+          sx.save();sx.translate(x,0);sx.transform(1,0,-.5,1,0,0);
+          const g=sx.createLinearGradient(-90,0,90,0);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,"rgba(255,255,255,"+a+")");g.addColorStop(1,"rgba(255,255,255,0)");
+          sx.fillStyle=g;sx.fillRect(-90,0,180,H);sx.restore();
+          if(glintP>=1){glintP=-1;glintT=6+Math.random()*5}
+        }
+      }
+    }
+
+    function frame(t){
+      requestAnimationFrame(frame);
+      const dt=Math.min(.05,(t-last)/1000||0),n=SECTIONS.length,step=360/n;last=t;
+      const LT=root.getAttribute("data-theme")==="light";
+      if(!drag&&!RM)rot=(rot+dt*11)%360;
+      const panelOpen=document.body.classList.contains("open"),openScale=panelOpen?(W<860?.86:.84):1,armCorridor=Math.max(cw*.72,kingW*.72);
+      els.forEach((e,i)=>{
+        const st=cardStates[i],isPinned=(pinnedIdx===i);
+        st.pinMix+=((isPinned?1:0)-st.pinMix)*Math.min(1,dt*9);
+        st.rx+=(st.trx-st.rx)*Math.min(1,dt*12);st.ry+=(st.try-st.ry)*Math.min(1,dt*12);
+        const a=(i*step+rot)*Math.PI/180,c=Math.cos(a),k=(c+1)/2;
+        const rawOrbX=W/2+rx*Math.sin(a)-cw/2;
+        const rawOrbY=cy+ry*c-ch/2;
+        // Clamp card X/Y inside viewport margins so cards never clip off left/right/top/bottom edges
+        const padX=12,padTop=48,padBot=16;
+        const orbX=Math.max(padX,Math.min(W-cw-padX,rawOrbX));
+        const orbY=Math.max(padTop,Math.min(H-ch-padBot,rawOrbY));
+        const centerOffsetX=Math.abs((orbX+cw/2)-W/2);
+        let backPhase=1;
+        if(!isPinned&&!st.hover&&c<0&&centerOffsetX<armCorridor){
+          const ratio=centerOffsetX/armCorridor;
+          backPhase=Math.max(0,Math.min(1,(ratio-.15)/.6));backPhase=backPhase*backPhase*(3-2*backPhase);
+        }
+        const orbScale=(.66+.32*k)*(.78+.22*backPhase),orbOpacity=((LT?.64:.44)+(LT?.36:.56)*k)*backPhase,orbBlur=(1-k)*(LT?1.1:2.0)+(1-backPhase)*3.2;
+        const pinX=Math.max(padX,Math.min(W-cw-padX,W/2-cw/2));
+        const pinY=Math.max(padTop,Math.min(H-ch-padBot,cy+ry*.65-ch*.35));
+        const pinScale=1.08,m=st.pinMix;
+        const x=(orbX+(pinX-orbX)*m)*openScale+(W/2)*(1-openScale),y=(orbY+(pinY-orbY)*m)*openScale+(cy)*(1-openScale);
+        const sc=(orbScale+(pinScale-orbScale)*m)*openScale*(st.hover?1.04:1),op=orbOpacity+(1-orbOpacity)*m,bl=orbBlur*(1-m);
+        e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)}) perspective(900px) rotateX(${st.rx.toFixed(2)}deg) rotateY(${st.ry.toFixed(2)}deg)`;
+        e.style.opacity=op.toFixed(3);e.style.pointerEvents=op<.08&&!isPinned?"none":"auto";e.style.filter=bl>.08?`blur(${bl.toFixed(1)}px)`:"none";
+        const isFront=c>=0;
+        e.style.zIndex=isPinned||m>.35?40:(st.hover?25:(isFront?12+Math.round(c*6):2+Math.round((c+1)*2)));
+        e.classList.toggle("f",c>.92&&!isPinned);
+      });
+      sx.clearRect(0,0,W,H);if(LT){lightFx(t,dt);return}sx.fillStyle="#fff";
+      stars.forEach(s=>{sx.globalAlpha=.35+.35*Math.sin(t/900+s.t);sx.beginPath();sx.arc(s.x,s.y,s.r,0,6.3);sx.fill();s.y+=.02;if(s.y>H)s.y=0});
+      sx.fillStyle="#7dd3fc";
+      parts.forEach(p=>{p.y-=p.v;if(p.y<-10)p.y=H+10;sx.globalAlpha=.25+.2*Math.sin(t/700+p.t);sx.beginPath();sx.arc(p.x+Math.sin(t/2000+p.t)*10,p.y,p.r,0,6.3);sx.fill()});
+      sx.globalAlpha=1;
+      if(!RM){nb-=dt;if(nb<0){nb=3+Math.random()*4;bolt={t:0,pts:mkBolt()}}if(bolt){bolt.t+=dt;const a=Math.max(0,1-bolt.t/.6);sx.strokeStyle="rgba(125,211,252,"+a+")";sx.lineWidth=1.3;sx.shadowColor="#7dd3fc";sx.shadowBlur=10;sx.beginPath();bolt.pts.forEach((p,i)=>i?sx.lineTo(p[0],p[1]):sx.moveTo(p[0],p[1]));sx.stroke();sx.shadowBlur=0;if(a<=0)bolt=null}}
+    }
+
+    buildOrbitCards();layoutOrbit();last=performance.now();requestAnimationFrame(frame);
+    addEventListener("resize",layoutOrbit);
+    hero.addEventListener("click",()=>{if(moved<6&&pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}});
+    hero.addEventListener("pointerdown",e=>{if(e.target.closest(".oc"))return;drag={x:e.clientX};moved=0});
+    addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;moved+=Math.abs(dx);rot=(rot+dx*.25)%360});
+    addEventListener("pointerup",()=>{drag=null;setTimeout(()=>{moved=0},0)});
+
+    addEventListener("keydown",e=>{
+      if(!gcEl.hidden){if(e.key==="Escape")closeGame();return}
+      if(!$("#gate").hidden){if(e.key==="Escape")closeGate();return}
+      if(e.key==="Escape"){if(pn.classList.contains("on"))closePanel();else if(pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}return}
+      const m={1:"projects-skills",2:"resume",3:"hobby"}[e.key];
+      if(m&&!e.target.closest("input,textarea"))openSection(m);
+    });
+
+    $("#cp").onclick=async()=>{let m="Email copied.";try{await navigator.clipboard.writeText(C.email)}catch(e){m="Email: "+C.email}$("#cpm").textContent=m};
+    if(C.phone){
+      const ph=$("#ph");ph.hidden=false;
+      ph.onclick=async()=>{
+        if(matchMedia("(hover:none)").matches){location.href="tel:"+C.phone.replace(/\s+/g,"");return}
+        let m="Phone copied: "+C.phone;try{await navigator.clipboard.writeText(C.phone)}catch(e){m="Phone: "+C.phone}
+        $("#cpm").textContent=m;
+      };
+    }
+    async function refreshClock(){
+      try{const r=await fetch("/api/clock");const j=await r.json();if(j.time)$("#clk").textContent=j.time;return}catch(e){}
+      $("#clk").textContent=new Intl.DateTimeFormat("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}).format(new Date())+" IST";
+    }
+    refreshClock();setInterval(refreshClock,30000);
+
+    const gate=$("#gate"),gf=$("#gf"),gm=$("#gm"),gd=$("#gd");
+    let gdTimer=0;
+    function openGate(){clearInterval(gdTimer);gd.hidden=true;gf.hidden=false;gm.textContent="";gate.hidden=false;gf.querySelector("[name=name]").focus()}
+    function closeGate(){clearInterval(gdTimer);gate.hidden=true;gd.hidden=true;gf.hidden=false;$("#gs").disabled=false}
+    $("#gx").onclick=closeGate;$("#gdc").onclick=closeGate;
+    $("#gdl").href=C.resume;
+
+    /* Little celebration once the resume starts downloading */
+    function burst(){
+      const box=$("#gdBurst"),cols=["#3dff9d","#f5b942","#c4b0ff","#eafff5"];
+      box.innerHTML="";
+      for(let i=0;i<26;i++){
+        const s=document.createElement("i"),ang=Math.random()*Math.PI*2,d=70+Math.random()*90;
+        s.style.setProperty("--dx",Math.cos(ang)*d+"px");s.style.setProperty("--dy",Math.sin(ang)*d+"px");
+        s.style.background=cols[i%cols.length];s.style.animationDelay=(Math.random()*.15)+"s";
+        box.appendChild(s);
+      }
+    }
+    function playDone(first){
+      const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+      gf.hidden=true;gd.hidden=false;
+      gd.classList.remove("ok");void gd.offsetWidth;gd.classList.add("ok");
+      $("#gdt").textContent="Thank you, "+first+"!";
+      $("#gdl").hidden=true;$("#gdBurst").innerHTML="";
+      const bar=$("#gdb"),pct=$("#gdp"),msg=$("#gdm");
+      const steps=[[0,"Checking your details…"],[35,"Packing my resume…"],[75,"Starting your download…"]];
+      const total=reduce?500:2600,t0=performance.now();
+      bar.style.width="0%";pct.textContent="0%";msg.textContent=steps[0][1];
+      clearInterval(gdTimer);
+      gdTimer=setInterval(()=>{
+        const t=Math.min(1,(performance.now()-t0)/total),v=Math.round((1-Math.pow(1-t,2))*100);
+        bar.style.width=v+"%";pct.textContent=v+"%";
+        msg.textContent=steps.filter(s=>v>=s[0]).pop()[1];
+        if(t>=1){
+          clearInterval(gdTimer);
+          const a=document.createElement("a");a.href=C.resume;a.download="";document.body.appendChild(a);a.click();a.remove();
+          msg.textContent="All done. Your download has started.";
+          $("#gdl").hidden=false;if(!reduce)burst();gf.reset();
+        }
+      },50);
+    }
+    $("#gs").onclick=()=>{
+      const d=Object.fromEntries(new FormData(gf));if(d.hp)return;
+      if(!d.name.trim()||!d.company.trim()||!/^\S+@\S+\.\S+$/.test(d.email)){gm.textContent="Please add your name, company and a valid work email.";return}
+      if(!gf.querySelector("[name=consent]").checked){gm.textContent="Please tick the box to confirm your details are genuine.";return}
+      $("#gs").disabled=true;gm.textContent="";
+      fetch("/api/resume-download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:d.name,company:d.company,email:d.email,phone:d.phone,message:d.message,consent:true})}).catch(()=>{});
+      playDone(d.name.trim().split(/\s+/)[0]);
+    };
+  </script>
+</body>
+</html>
