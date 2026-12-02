@@ -16,6 +16,91 @@
     (function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#d9f3f6":"#040814")})();
   </script>
   <link rel="stylesheet" href="/static/styles.css">
+
+  <style>
+    /* MOBILE-SPECIFIC MODAL & OVERLAY ENHANCEMENTS */
+    #gcard {
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      z-index: 99999 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 16px !important;
+      box-sizing: border-box !important;
+    }
+    #gcard[hidden] {
+      display: none !important;
+    }
+    #gcard .gc-back {
+      position: absolute !important;
+      inset: 0 !important;
+      background: rgba(4, 8, 20, 0.88) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+      z-index: 1 !important;
+    }
+    #gcard .gc {
+      position: relative !important;
+      z-index: 2 !important;
+      max-width: 440px !important;
+      width: 100% !important;
+      max-height: 86vh !important;
+      max-height: 86dvh !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      margin: auto !important;
+    }
+
+    /* GATE RESUME MODAL FIX */
+    #gate {
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      background: rgba(4, 8, 20, 0.88) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      z-index: 99999 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 16px !important;
+      box-sizing: border-box !important;
+    }
+    #gate[hidden] {
+      display: none !important;
+    }
+    #gate #gf, #gate #gd {
+      position: relative !important;
+      max-height: 90vh !important;
+      max-height: 90dvh !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* TOUCH FIX FOR HORIZONTAL REEL */
+    .reel, .reel-track {
+      touch-action: pan-y !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+    .game {
+      -webkit-tap-highlight-color: transparent !important;
+    }
+    body.modal-open {
+      overflow: hidden !important;
+      touch-action: none !important;
+    }
+  </style>
 </head>
 <body>
   <div class="page-bg" aria-hidden="true">
@@ -31,7 +116,6 @@
           <i class="tt-star s1"></i><i class="tt-star s2"></i><i class="tt-star s3"></i><i class="tt-star s4"></i>
           <i class="tt-cloud c1"></i><i class="tt-cloud c2"></i>
           <span class="tt-knob"><span class="tt-rays"></span><i class="tt-cr a"></i><i class="tt-cr b"></i><i class="tt-cr c"></i>
-            <!-- Logo slots: drop your files in /static as theme-light.png and theme-dark.png (SVG works too, see note in styles.css) -->
             <img class="tt-logo l" src="/static/stark.png" alt="" aria-hidden="true" onload="this.classList.add('ok');this.parentNode.classList.add('has-l')" onerror="this.remove()">
             <img class="tt-logo d" src="/static/doom.png" alt="" aria-hidden="true" onload="this.classList.add('ok');this.parentNode.classList.add('has-d')" onerror="this.remove()">
           </span>
@@ -77,7 +161,6 @@
         <h3>Recruiter snapshot</h3>
         <dl>
           <dt>Role</dt><dd>Cloud &amp; DevOps fresher</dd>
-          
           <dt>Core</dt><dd>Python, Linux, AWS&Devops</dd>
           <dt>Edge</dt><dd>QA on AAA game titles</dd>
         </dl>
@@ -110,7 +193,7 @@
     </div>
     <div class="fb">
       <span id="cr">© 2026 My Portfolio</span>
-      <span>Built with HTML, CSS and JavaScript.</span>
+      <span>Have a great day ahead!</span>
     </div>
   </footer>
 
@@ -238,7 +321,7 @@
     paintToggle(root.getAttribute("data-theme")||"dark");
     tt.addEventListener("click",()=>setTheme(root.getAttribute("data-theme")==="light"?"dark":"light",true));
 
-    /* Build 3D Sculptural King Chess Piece (Lathe Discs + Interlocking Silhouette Fins + 3D Cross) */
+    /* Build 3D Sculptural King Chess Piece */
     (function buildKing3D(){
       const kingEl=$("#king3d");
       const discs=[
@@ -282,9 +365,7 @@
       const safeCode=(code||title.slice(0,2)).toUpperCase();
       return `<div class="game ${extraClass}" tabindex="0">${adaptMedia(imgSrc)}<span class="g-code">${safeCode}</span><span class="g-name">${title}</span><div class="gi"><b>${title}</b><i>${desc}</i></div></div>`;
     };
-    const addCard='<div class="game add" tabindex="0" aria-label="Add yours"><span class="g-code">+</span><span class="g-name">Add yours</span><div class="gi"><b>Add yours</b><i>Custom entry</i></div></div>';
 
-    // My Game List
     const GAME_LIST=[
       {code:"W26",name:"WWE 2K26",slug:"ac ezio",genre:"Wrestling",desc:"Wrestling. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
       {code:"N26",name:"NBA 2K26",slug:"ac mirage",genre:"Basketball",desc:"Basketball. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
@@ -611,7 +692,31 @@
       }
       reel.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;px=e.clientX;py=e.clientY;if(!hraf)hraf=requestAnimationFrame(sweep)});
       reel.addEventListener("pointerleave",()=>{px=py=-1;if(!hraf)hraf=requestAnimationFrame(sweep)});
-      reel.addEventListener("click",e=>{const g=e.target.closest(".game");if(g&&!g.classList.contains("pre"))openGame(g)});
+
+      /* MOBILE TOUCH-SAFE CARD TAP: Ignore drag/scroll swipes */
+      let touchStartX=0,touchStartY=0,isSwiping=false;
+      reel.addEventListener("touchstart",e=>{
+        if(e.touches.length){
+          touchStartX=e.touches[0].clientX;
+          touchStartY=e.touches[0].clientY;
+          isSwiping=false;
+        }
+      },{passive:true});
+
+      reel.addEventListener("touchmove",e=>{
+        if(e.touches.length){
+          const dx=Math.abs(e.touches[0].clientX-touchStartX);
+          const dy=Math.abs(e.touches[0].clientY-touchStartY);
+          if(dx>8||dy>8) isSwiping=true;
+        }
+      },{passive:true});
+
+      reel.addEventListener("click",e=>{
+        if(isSwiping)return; // Block card modal from opening if the user was scrolling
+        const g=e.target.closest(".game");
+        if(g&&!g.classList.contains("pre"))openGame(g);
+      });
+
       reel.addEventListener("keydown",e=>{
         if(e.key!=="Enter"&&e.key!==" ")return;
         const g=e.target.closest(".game");if(g){e.preventDefault();openGame(g)}
@@ -632,6 +737,7 @@
       const l=(img.dataset.alts||"").split(",").filter(Boolean);
       if(l.length){const x=l.shift();img.dataset.alts=l.join(",");img.src=img.dataset.base+"."+x}else{const m=img.parentElement;img.remove();if(m&&m.classList.contains("g-media"))m.remove()}
     }
+
     const gcEl=$("#gcard"),gcBox=gcEl.querySelector(".gc");
     let gcFrom=null;
     function openGame(el){
@@ -644,7 +750,10 @@
         img.src=src.currentSrc;img.hidden=false;img.style.objectFit=src.style.objectFit;
         art.style.setProperty("--bg","url('"+src.currentSrc+"')");art.classList.add("has-img");
       }else{img.removeAttribute("src");img.hidden=true;art.classList.remove("has-img")}
+      
       gcEl.hidden=false;
+      document.body.classList.add("modal-open");
+
       if(!RM){
         const a=el.getBoundingClientRect(),b=gcBox.getBoundingClientRect();
         gcBox.animate([
@@ -654,14 +763,19 @@
       }
       $("#gcX").focus({preventScroll:true});
     }
+
     function closeGame(quick){
       if(gcEl.hidden)return;
       gcEl.hidden=true;
+      document.body.classList.remove("modal-open");
       const f=gcFrom;gcFrom=null;
       if(!quick&&f&&f.isConnected)f.focus({preventScroll:true});
     }
+
     $("#gcX").onclick=()=>closeGame();
-    gcEl.addEventListener("click",e=>{if(e.target.classList.contains("gc-back"))closeGame()});
+    gcEl.addEventListener("click",e=>{
+      if(e.target.classList.contains("gc-back")||e.target===gcEl)closeGame();
+    });
     gcEl.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();$("#gcX").focus()}});
 
     let gameCtl=null,hobbyCtl=null;
@@ -849,8 +963,19 @@
         tm=setInterval(()=>{n++;el.textContent=L.slice(0,n);el.insertAdjacentHTML("beforeend",'<span class="cur"></span>');if(n>=L.length)clearInterval(tm)},45);
       }
     }
-    function openSection(k){if(!P[k])return;render(k);pn.classList.add("on");document.body.classList.add("open")}
-    function closePanel(){clearInterval(tm);toonStop();pn.classList.remove("on");document.body.classList.remove("open");if(pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}}
+    function openSection(k){
+      if(!P[k])return;
+      render(k);
+      pn.classList.add("on");
+      document.body.classList.add("open");
+    }
+    function closePanel(){
+      clearInterval(tm);
+      toonStop();
+      pn.classList.remove("on");
+      document.body.classList.remove("open");
+      if(pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}
+    }
 
     document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>openSection(b.dataset.p));
     pb.addEventListener("click",e=>{
@@ -1036,8 +1161,23 @@
 
     const gate=$("#gate"),gf=$("#gf"),gm=$("#gm"),gd=$("#gd");
     let gdTimer=0;
-    function openGate(){clearInterval(gdTimer);gd.hidden=true;gf.hidden=false;gm.textContent="";gate.hidden=false;gf.querySelector("[name=name]").focus()}
-    function closeGate(){clearInterval(gdTimer);gate.hidden=true;gd.hidden=true;gf.hidden=false;$("#gs").disabled=false}
+    function openGate(){
+      clearInterval(gdTimer);
+      gd.hidden=true;
+      gf.hidden=false;
+      gm.textContent="";
+      gate.hidden=false;
+      document.body.classList.add("modal-open");
+      gf.querySelector("[name=name]").focus();
+    }
+    function closeGate(){
+      clearInterval(gdTimer);
+      gate.hidden=true;
+      gd.hidden=true;
+      gf.hidden=false;
+      document.body.classList.remove("modal-open");
+      $("#gs").disabled=false;
+    }
     $("#gx").onclick=closeGate;$("#gdc").onclick=closeGate;
     $("#gdl").href=C.resume;
 
@@ -1080,7 +1220,6 @@
       if(!gf.querySelector("[name=consent]").checked){gm.textContent="Please tick the box to confirm your details are genuine.";return}
       $("#gs").disabled=true;gm.textContent="";
 
-      // 1. Detect Device & Browser details
       const ua=navigator.userAgent;
       const isMobile=/Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(ua);
       const device=isMobile?"Mobile / Tablet":"Desktop / Laptop";
@@ -1091,7 +1230,6 @@
       else if(ua.includes("Chrome/"))browser="Chrome";
       else if(ua.includes("Safari/"))browser="Safari";
 
-      // 2. Query Public IP & Geolocation
       let ip="Unavailable";
       let loc="Unavailable";
       try{
@@ -1109,7 +1247,6 @@
         }catch(_){}
       }
 
-      // 3. Populate Hidden Fields
       document.getElementById("meta_ip").value=ip;
       document.getElementById("meta_loc").value=loc;
       document.getElementById("meta_device").value=device;
@@ -1118,7 +1255,6 @@
       document.getElementById("meta_referrer").value=document.referrer||"Direct visit";
       document.getElementById("meta_time").value=new Date().toString();
 
-      // 4. Send to Netlify Forms
       const formData=new FormData(gf);
       formData.set("form-name","resume-leads");
 
