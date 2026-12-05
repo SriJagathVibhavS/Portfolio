@@ -376,10 +376,11 @@
     const chips=a=>'<div class="chips">'+a.map(x=>'<span class="chip">'+x+'</span>').join("")+"</div>";
     const adaptMedia=imgSrc=>imgSrc?'<div class="g-media"><img src="'+imgSrc+'" alt="" loading="lazy" onerror="this.parentElement.remove()"></div>':'';
 
+    // My Game List
     const GAME_LIST=[
-      {code:"W26",name:"WWE 2K26",slug:"ac ezio",genre:"Wrestling",desc:"Wrestling. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
-      {code:"N26",name:"NBA 2K26",slug:"ac mirage",genre:"Basketball",desc:"Basketball. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
-      {code:"WH",name:"Warhammer",slug:"ac odessey",genre:"Strategy and action",desc:"Strategy and action. Tested as a QA trainee.",tags:["QA trainee","Sun Technologies, Bengaluru"]},
+      {code:"EZ",name:"Assassin's Creed: The Ezio Collection",slug:"ac ezio",genre:"Action-adventure",desc:"Follow the life of master assassin Ezio Auditore da Firenze across Renaissance Italy and Constantinople."},
+      {code:"MR",name:"Assassin's Creed Mirage",slug:"ac mirage",genre:"Action-adventure",desc:"A return to classic stealth roots following Basim Ibn Ishaq in 9th-century Baghdad."},
+      {code:"OD",name:"Assassin's Creed Odyssey",slug:"ac odessey",genre:"Action RPG",desc:"Peloponnesian War epic across ancient Greece as mercenary Alexios or Kassandra."},
       {code:"G04",name:"Assassin's Creed Origins",slug:"ac origins",genre:"Action RPG",desc:"Open-world action RPG set in Ptolemaic Egypt, following the Medjay Bayek."},
       {code:"G05",name:"Assassin's Creed Syndicate",slug:"ac syndicate",genre:"Action-adventure",desc:"Stealth and action across Victorian London with the twin assassins Jacob and Evie Frye."},
       {code:"G06",name:"Assassin's Creed Valhalla",slug:"ac valhalla",genre:"Action RPG",desc:"Viking-era open-world RPG where Eivor raids England and builds a settlement."},
@@ -1150,6 +1151,10 @@
 
     hero.addEventListener("click",()=>{if(moved<6&&pinnedIdx!==null){pinnedIdx=null;updatePinClasses()}});
 
+    /* FIX ROTATION FREEZE ON MOBILE SCROLL:
+       Only allow desktop mouse devices to drag-spin the orbit.
+       On touchscreens, let the finger scroll the page naturally without locking rot.
+    */
     hero.addEventListener("pointerdown", e => {
       if (e.target.closest(".oc") || e.pointerType === "touch") return;
       drag = { x: e.clientX };
